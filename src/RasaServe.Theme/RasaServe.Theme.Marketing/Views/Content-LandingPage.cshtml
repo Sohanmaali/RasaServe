@@ -1,0 +1,484 @@
+@*
+    Shape alternate: Content__LandingPage.
+    The theme-catalogue landing page. Site chrome lives in Views/Layout.cshtml.
+
+    The catalogue is data, not markup: every theme below is rendered through the
+    same .rs-tp preview component and paints itself from its own tokens. Add a
+    theme by adding a row to `themes` - the hero stack, the gallery and the
+    filter counts all follow from it.
+*@
+@{
+    Title.AddSegment(new HtmlString("Website themes for the trades we know best"), "5");
+
+    // Filter groups. `Key` matches Theme.Group and is what the filter buttons send.
+    var groups = new[]
+    {
+        new { Key = "food",   Label = "Food & drink" },
+        new { Key = "fit",    Label = "Fitness" },
+        new { Key = "beauty", Label = "Beauty & grooming" },
+        new { Key = "care",   Label = "Health" },
+    };
+
+    // Line-art motifs, one per group, drawn into the preview's photo panels.
+    var motifs = new Dictionary<string, string>
+    {
+        ["food"]   = "M4 5v6a4 4 0 0 0 8 0V5M8 11v8M17 5c-1.5 2-2 4-2 6h4c0-2-.5-4-2-6zM17 11v8",
+        ["fit"]    = "M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10",
+        ["beauty"] = "M7 4l10 12M17 4L7 16M6.5 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17.5 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+        ["care"]   = "M12 5v14M5 12h14",
+    };
+
+    // The catalogue. Colour, type and radius per theme - nothing shared but the
+    // component, which is the point of the section.
+    var themes = new[]
+    {
+        new {
+            Name = "Saffron", Group = "food", Tag = "Restaurant",
+            For = "Full-service dining rooms", Kicker = "Modern Indian",
+            Headline = "Lunch, served until four", Cta = "Book a table",
+            Nav = new[] { "Menu", "Book", "Find us" },
+            Bg = "#fbf6ee", Ink = "#1f1712", Accent = "#b4462a",
+            Head = "\"Fraunces\", Georgia, serif", Radius = "6px"
+        },
+        new {
+            Name = "Crumb", Group = "food", Tag = "Bakery & café",
+            For = "Bakeries, cafés, coffee bars", Kicker = "Baked each morning",
+            Headline = "Sourdough, out at seven", Cta = "See today's bakes",
+            Nav = new[] { "Bakes", "Order", "Visit" },
+            Bg = "#fffdf6", Ink = "#33271a", Accent = "#c1873a",
+            Head = "\"Fraunces\", Georgia, serif", Radius = "18px"
+        },
+        new {
+            Name = "Forge", Group = "fit", Tag = "Strength gym",
+            For = "Barbell gyms, CrossFit boxes", Kicker = "Train hard",
+            Headline = "Built in the rack", Cta = "Start a trial",
+            Nav = new[] { "Classes", "Coaches", "Join" },
+            Bg = "#141518", Ink = "#f2f3f5", Accent = "#cfe93f",
+            Head = "\"Instrument Sans\", system-ui, sans-serif", Radius = "2px"
+        },
+        new {
+            Name = "Stillwater", Group = "fit", Tag = "Yoga & pilates",
+            For = "Yoga, pilates, breathwork studios", Kicker = "Slow practice",
+            Headline = "Begin where you are", Cta = "Book a class",
+            Nav = new[] { "Schedule", "Teachers", "Rates" },
+            Bg = "#f2f5f0", Ink = "#263024", Accent = "#6d8b61",
+            Head = "\"Fraunces\", Georgia, serif", Radius = "24px"
+        },
+        new {
+            Name = "Lumière", Group = "beauty", Tag = "Hair salon",
+            For = "Hair salons and colourists", Kicker = "Colour & cut",
+            Headline = "The chair is yours", Cta = "Reserve",
+            Nav = new[] { "Services", "Team", "Prices" },
+            Bg = "#faf4f4", Ink = "#261a1d", Accent = "#a8617a",
+            Head = "\"Fraunces\", Georgia, serif", Radius = "0px"
+        },
+        new {
+            Name = "Ironclad", Group = "beauty", Tag = "Barber shop",
+            For = "Barbers and grooming rooms", Kicker = "Est. cut & shave",
+            Headline = "Sharp, every time", Cta = "Book a chair",
+            Nav = new[] { "Cuts", "Shaves", "Shop" },
+            Bg = "#17150f", Ink = "#f0eae0", Accent = "#c9a227",
+            Head = "\"Fraunces\", Georgia, serif", Radius = "2px"
+        },
+        new {
+            Name = "Northline", Group = "care", Tag = "Family clinic",
+            For = "GP practices and clinics", Kicker = "Care, close by",
+            Headline = "Appointments this week", Cta = "Book online",
+            Nav = new[] { "Services", "Team", "Contact" },
+            Bg = "#f4f7fa", Ink = "#17202b", Accent = "#2e6fa8",
+            Head = "\"Instrument Sans\", system-ui, sans-serif", Radius = "12px"
+        },
+        new {
+            Name = "Brightsmile", Group = "care", Tag = "Dental practice",
+            For = "Dentists and orthodontists", Kicker = "Gentle dentistry",
+            Headline = "Something to smile about", Cta = "Request a visit",
+            Nav = new[] { "Treatments", "Fees", "Visit" },
+            Bg = "#ffffff", Ink = "#132329", Accent = "#28a099",
+            Head = "\"Instrument Sans\", system-ui, sans-serif", Radius = "20px"
+        },
+    };
+}
+
+<!-- ========================================================== hero === -->
+<section class="rs-hero" id="top">
+    <div class="rs-shell rs-hero__grid">
+        <div>
+            <p class="rs-kicker">@themes.Length themes &middot; @groups.Length trades</p>
+
+            <h1>A website your trade<br />already <em>looks like</em>.</h1>
+
+            <p class="rs-lede">
+                Pick the theme that fits your room &mdash; the gym, the salon chair, the dining
+                room, the waiting room &mdash; and we build it into a finished site with your
+                words, your photographs and your booking details.
+            </p>
+
+            <div class="rs-hero__actions">
+                <a class="rs-btn rs-btn--ink rs-btn--lg" href="#themes">Browse the themes</a>
+                <a class="rs-btn rs-btn--ghost rs-btn--lg" href="#how">How it works</a>
+            </div>
+
+            <div class="rs-hero__meta">
+                <span>
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9" /></svg>
+                    Live in about a week
+                </span>
+                <span>
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9" /></svg>
+                    Your copy and photos, set for you
+                </span>
+                <span>
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9" /></svg>
+                    Change theme later, keep the content
+                </span>
+            </div>
+        </div>
+
+        <div class="rs-stack rs-reveal">
+            @foreach (var t in themes.Where(x => x.Name == "Forge" || x.Name == "Lumière" || x.Name == "Saffron"))
+            {
+                <div class="rs-stack__item">
+                    <div class="rs-tp" style="--tp-bg:@t.Bg;--tp-ink:@t.Ink;--tp-accent:@t.Accent;--tp-head:@t.Head;--tp-radius:@t.Radius">
+                        <div class="rs-tp__bar">
+                            <span class="rs-tp__brand">@t.Name</span>
+                            <span class="rs-tp__nav">@foreach (var n in t.Nav) { <span>@n</span> }</span>
+                        </div>
+                        <div class="rs-tp__hero">
+                            <div class="rs-tp__kicker">@t.Kicker</div>
+                            <p class="rs-tp__title">@t.Headline</p>
+                            <span class="rs-tp__cta">@t.Cta</span>
+                        </div>
+                        <div class="rs-tp__strip" aria-hidden="true">
+                            @for (var i = 0; i < 3; i++)
+                            {
+                                <span class="rs-tp__cell">
+                                    @if (i == 1)
+                                    {
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="@motifs[t.Group]" /></svg>
+                                    }
+                                </span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ========================================================== facts === -->
+<section class="rs-bar">
+    <div class="rs-shell rs-bar__grid">
+        <div class="rs-bar__cell">
+            <div class="rs-bar__value"><span data-count-to="@themes.Length">@themes.Length</span></div>
+            <div class="rs-bar__label">Themes, all finished designs</div>
+        </div>
+        <div class="rs-bar__cell">
+            <div class="rs-bar__value"><span data-count-to="@groups.Length">@groups.Length</span></div>
+            <div class="rs-bar__label">Trades we build for</div>
+        </div>
+        <div class="rs-bar__cell">
+            <div class="rs-bar__value"><span data-count-to="7">7</span></div>
+            <div class="rs-bar__label">Days to a live site</div>
+        </div>
+        <div class="rs-bar__cell">
+            <div class="rs-bar__value">1</div>
+            <div class="rs-bar__label">Place to change anything</div>
+        </div>
+    </div>
+</section>
+
+<!-- ======================================================= gallery === -->
+<section class="rs-section" id="themes" data-rs-catalogue>
+    <div class="rs-shell">
+        <div class="rs-head">
+            <p class="rs-kicker">The catalogue</p>
+            <h2>Eight themes, four trades</h2>
+            <p class="rs-lede">
+                Each one is a complete design &mdash; type, colour, spacing and page structure
+                decided for a particular kind of business. Preview any of them full size, then
+                tell us which is yours.
+            </p>
+        </div>
+
+        <div class="rs-filter" role="group" aria-label="Filter themes by trade">
+            <button type="button" data-filter="all" aria-pressed="true">All themes</button>
+            @foreach (var g in groups)
+            {
+                <button type="button" data-filter="@g.Key" aria-pressed="false">@g.Label</button>
+            }
+            <span class="rs-filter__count" data-filter-count role="status">@themes.Length themes</span>
+        </div>
+
+        <div class="rs-gallery">
+            @foreach (var t in themes)
+            {
+                <article class="rs-theme rs-reveal" data-theme-group="@t.Group">
+                    <div class="rs-tp rs-tp--tall" style="--tp-bg:@t.Bg;--tp-ink:@t.Ink;--tp-accent:@t.Accent;--tp-head:@t.Head;--tp-radius:@t.Radius">
+                        <div class="rs-tp__bar">
+                            <span class="rs-tp__brand">@t.Name</span>
+                            <span class="rs-tp__nav">@foreach (var n in t.Nav) { <span>@n</span> }</span>
+                        </div>
+                        <div class="rs-tp__hero">
+                            <div class="rs-tp__kicker">@t.Kicker</div>
+                            <p class="rs-tp__title">@t.Headline</p>
+                            <span class="rs-tp__cta">@t.Cta</span>
+                        </div>
+                        <div class="rs-tp__strip" aria-hidden="true">
+                            @for (var i = 0; i < 3; i++)
+                            {
+                                <span class="rs-tp__cell">
+                                    @if (i == 1)
+                                    {
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="@motifs[t.Group]" /></svg>
+                                    }
+                                </span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="rs-theme__foot">
+                        <div>
+                            <h3 class="rs-theme__name">@t.Name</h3>
+                            <p class="rs-theme__for">@t.For</p>
+                        </div>
+                        <span class="rs-theme__tag">@t.Tag</span>
+                    </div>
+
+                    <div class="rs-theme__actions">
+                        <a class="rs-link" href="@Url.Content("~/themes/" + t.Name.ToLowerInvariant())">Preview theme</a>
+                        <a class="rs-link" href="#start">Get this site</a>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================== includes === -->
+<section class="rs-section rs-section--tint" id="included">
+    <div class="rs-shell">
+        <div class="rs-head">
+            <p class="rs-kicker">In every theme</p>
+            <h2>The parts nobody enjoys building</h2>
+            <p class="rs-lede">
+                Whichever design you pick, the same working parts come with it. You are choosing
+                a look, not a different amount of website.
+            </p>
+        </div>
+
+        <div class="rs-includes">
+            <div class="rs-include">
+                <div class="rs-include__num">01</div>
+                <h3>Built for phones first</h3>
+                <p>Most of your visitors arrive on a phone, standing outside deciding whether to come in. That is the layout we design against.</p>
+            </div>
+            <div class="rs-include">
+                <div class="rs-include__num">02</div>
+                <h3>Bookings and enquiries</h3>
+                <p>A booking or enquiry form wired to your inbox, with the fields your trade actually asks for.</p>
+            </div>
+            <div class="rs-include">
+                <div class="rs-include__num">03</div>
+                <h3>Opening hours and map</h3>
+                <p>Hours, address, parking notes and a map that works &mdash; the three things people came to find.</p>
+            </div>
+            <div class="rs-include">
+                <div class="rs-include__num">04</div>
+                <h3>Menus, price lists, services</h3>
+                <p>Whatever your list is called, it is a proper editable list, not a PDF nobody can read on a phone.</p>
+            </div>
+            <div class="rs-include">
+                <div class="rs-include__num">05</div>
+                <h3>Found on search</h3>
+                <p>Page titles, descriptions, structured business details and a sitemap, set up before you go live.</p>
+            </div>
+            <div class="rs-include">
+                <div class="rs-include__num">06</div>
+                <h3>Yours to edit</h3>
+                <p>Change text, prices, hours and photographs yourself. No ticket, no wait, no bill for a typo.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================== how === -->
+<section class="rs-section rs-section--dark" id="how">
+    <div class="rs-shell">
+        <div class="rs-head">
+            <p class="rs-kicker">How it works</p>
+            <h2>Pick it Monday, open it Friday</h2>
+            <p class="rs-lede">Three steps, and only the first one needs you at a desk.</p>
+        </div>
+
+        <div class="rs-steps">
+            <div class="rs-step">
+                <div class="rs-step__num">01</div>
+                <h3>Choose your theme</h3>
+                <p>Browse the catalogue, preview the ones that feel right, and send us the name. If none of them fit, tell us &mdash; that is useful too.</p>
+            </div>
+            <div class="rs-step">
+                <div class="rs-step__num">02</div>
+                <h3>Send us what you have</h3>
+                <p>Photographs, a menu or price list, your hours and contact details. A shoebox of material is fine; we do the arranging.</p>
+            </div>
+            <div class="rs-step">
+                <div class="rs-step__num">03</div>
+                <h3>Review, then go live</h3>
+                <p>We build it, you read it over and mark anything that is wrong. Then it goes live on your own domain.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======================================================= pricing === -->
+<section class="rs-section" id="pricing" data-rs-pricing>
+    <div class="rs-shell">
+        <div class="rs-head rs-head--center">
+            <p class="rs-kicker">Pricing</p>
+            <h2>One site, one clear price</h2>
+            <p class="rs-lede">Build and hosting together. No setup fee hidden behind the monthly one.</p>
+        </div>
+
+        <div class="rs-billing">
+            <div class="rs-switch" role="group" aria-label="Billing period">
+                <button type="button" data-cycle="monthly" aria-pressed="true">Monthly</button>
+                <button type="button" data-cycle="annual" aria-pressed="false">Annual</button>
+            </div>
+            <span class="rs-billing__save">Two months free on annual</span>
+        </div>
+
+        <div class="rs-plans">
+            <div class="rs-plan" data-monthly="1499">
+                <h3>Single site</h3>
+                <p class="rs-plan__for">One business, one theme.</p>
+                <div class="rs-plan__price">
+                    <span class="rs-plan__amount">&#8377;<span data-plan-amount>1,499</span></span>
+                    <span class="rs-plan__per">/ month</span>
+                </div>
+                <div class="rs-plan__billed" data-plan-billed>Billed monthly, cancel anytime</div>
+                <ul>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9" /></svg>Any theme in the catalogue</li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9" /></svg>Built and filled in for you</li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9" /></svg>Your own domain</li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9" /></svg>Hosting and certificate</li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9" /></svg>Edit it yourself, anytime</li>
+                </ul>
+                <a class="rs-btn rs-btn--ghost rs-btn--block" href="#start">Start with this</a>
+            </div>
+
+            <div class="rs-plan rs-plan--featured" data-monthly="2999">
+                <span class="rs-plan__badge">Most chosen</span>
+                <h3>Site &amp; care</h3>
+                <p class="rs-plan__for">For rooms that change often.</p>
+                <div class="rs-plan__price">
+                    <span class="rs-plan__amount">&#8377;<span data-plan-amount>2,999</span></span>
+                    <span class="rs-plan__per">/ month</span>
+                </div>
+                <div class="rs-plan__billed" data-plan-billed>Billed monthly, cancel anytime</div>
+                <ul>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9" /></svg>Everything in Single site</li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9" /></svg>We make your edits for you</li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9" /></svg>Seasonal menu and price updates</li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9" /></svg>Switch theme once a year, free</li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9" /></svg>Monthly visitor summary</li>
+                </ul>
+                <a class="rs-btn rs-btn--primary rs-btn--block" href="#start">Start with this</a>
+            </div>
+
+            <div class="rs-plan" data-monthly="7999">
+                <h3>Several sites</h3>
+                <p class="rs-plan__for">More than one room, or more than one trade.</p>
+                <div class="rs-plan__price">
+                    <span class="rs-plan__amount">&#8377;<span data-plan-amount>7,999</span></span>
+                    <span class="rs-plan__per">/ month</span>
+                </div>
+                <div class="rs-plan__billed" data-plan-billed>Billed monthly, cancel anytime</div>
+                <ul>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9" /></svg>Up to five sites</li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9" /></svg>A different theme per site</li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9" /></svg>One login across all of them</li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9" /></svg>Care included on every site</li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9" /></svg>Priority turnaround</li>
+                </ul>
+                <a class="rs-btn rs-btn--ghost rs-btn--block" href="#start">Talk to us</a>
+            </div>
+        </div>
+
+        <p class="rs-plan__note">
+            Indicative pricing while we settle the offer &mdash; the plan shape is set, the numbers are not.
+        </p>
+    </div>
+</section>
+
+<!-- =========================================================== faq === -->
+<section class="rs-section rs-section--tint" id="faq">
+    <div class="rs-shell">
+        <div class="rs-head rs-head--center">
+            <p class="rs-kicker">Questions</p>
+            <h2>Before you pick one</h2>
+        </div>
+
+        <div class="rs-faq" data-rs-faq>
+            <div class="rs-q">
+                <button class="rs-q__btn" type="button" aria-expanded="false">
+                    Can I change the colours and fonts of a theme?
+                    <span class="rs-q__sign" aria-hidden="true"></span>
+                </button>
+                <div class="rs-q__body"><div><p>Yes. Every theme is built from colour, type and shape settings, so your brand colours and typeface go in without redrawing the design. The layout stays as designed &mdash; that is the part doing the work.</p></div></div>
+            </div>
+
+            <div class="rs-q">
+                <button class="rs-q__btn" type="button" aria-expanded="false">
+                    What if I want to switch theme later?
+                    <span class="rs-q__sign" aria-hidden="true"></span>
+                </button>
+                <div class="rs-q__body"><div><p>Your content lives separately from the design, so switching is a change of look rather than a rebuild. On the care plan you get one switch a year at no extra cost.</p></div></div>
+            </div>
+
+            <div class="rs-q">
+                <button class="rs-q__btn" type="button" aria-expanded="false">
+                    My trade is not in the list. Can you still help?
+                    <span class="rs-q__sign" aria-hidden="true"></span>
+                </button>
+                <div class="rs-q__body"><div><p>Often, yes. A florist sits comfortably in a bakery theme; a physiotherapist in a clinic theme. Tell us what you do and we will say honestly whether one of these fits or whether you need something else.</p></div></div>
+            </div>
+
+            <div class="rs-q">
+                <button class="rs-q__btn" type="button" aria-expanded="false">
+                    Do I need photographs ready?
+                    <span class="rs-q__sign" aria-hidden="true"></span>
+                </button>
+                <div class="rs-q__body"><div><p>Good photographs of your own room always beat stock, but you do not need a shoot to start. We will build with what you have and tell you which three pictures would make the biggest difference.</p></div></div>
+            </div>
+
+            <div class="rs-q">
+                <button class="rs-q__btn" type="button" aria-expanded="false">
+                    Who owns the site and the domain?
+                    <span class="rs-q__sign" aria-hidden="true"></span>
+                </button>
+                <div class="rs-q__body"><div><p>You do. The domain is registered in your name, and your content is yours to export if you ever leave.</p></div></div>
+            </div>
+
+            <div class="rs-q">
+                <button class="rs-q__btn" type="button" aria-expanded="false">
+                    Can I edit it myself afterwards?
+                    <span class="rs-q__sign" aria-hidden="true"></span>
+                </button>
+                <div class="rs-q__body"><div><p>Yes &mdash; prices, hours, text and photographs, from one screen. The care plan exists for people who would simply rather not.</p></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================== cta === -->
+<section class="rs-shell" id="start">
+    <div class="rs-cta rs-reveal">
+        <h2>Tell us which one is <em>yours</em></h2>
+        <p>Send the theme name and a little about your business. We will reply with what your site would look like and what it would cost.</p>
+        <div class="rs-cta__actions">
+            <a class="rs-btn rs-btn--primary rs-btn--lg" href="@Url.Content("~/contact")">Start my site</a>
+            <a class="rs-btn rs-btn--light rs-btn--lg" href="#themes">Back to the themes</a>
+        </div>
+    </div>
+</section>
