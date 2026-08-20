@@ -11,6 +11,7 @@
 
 	<ItemGroup>
 		<PackageReference Include="OrchardCore.Admin" />
+		<PackageReference Include="OrchardCore.AdminMenu.Abstractions" />
 		<PackageReference Include="OrchardCore.DisplayManagement" />
 		<PackageReference Include="OrchardCore.ResourceManagement" />
 		<PackageReference Include="OrchardCore.Theme.Targets" />

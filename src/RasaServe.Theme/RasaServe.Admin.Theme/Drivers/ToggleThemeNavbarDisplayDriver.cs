@@ -1,4 +1,5 @@
 ﻿using OrchardCore;
+using OrchardCore.Admin;
 using OrchardCore.Admin.Models;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
@@ -17,7 +18,7 @@ public sealed class ToggleThemeNavbarDisplayDriver : DisplayDriver<Navbar>
     public override IDisplayResult Display(Navbar model, BuildDisplayContext context)
     {
         return View("ToggleTheme", model)
-            .RenderWhen(static async (siteService) => (await siteService.GetSettingsAsync<AdminSettings>()).DisplayThemeToggler, _siteService)
+            .RenderWhen(async () => (await _siteService.GetSettingsAsync<AdminSettings>()).DisplayThemeToggler)
             .Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:10");
     }
 }
