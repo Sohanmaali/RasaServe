@@ -238,6 +238,88 @@ em { font-style: italic; font-variation-settings: "SOFT" 40, "WONK" 1; }
 .rs-nav a:hover::after, .rs-nav a.is-active::after { transform: scaleX(1); }
 .rs-nav a.is-active { color: var(--rs-ink); }
 
+/* Menu items that have children. One set of markup serves both places the menu
+   renders: a cascading flyout in the top bar, an indented tree in the drawer.
+   No rule counts levels - each is written as "a .rs-subnav inside a .rs-subnav" -
+   so the menu styles itself however deep an editor nests it. */
+.rs-navitem { position: relative; display: flex; align-items: center; gap: .3rem; }
+.rs-navitem__caret {
+  width: .7rem; height: .7rem; flex: none; color: var(--rs-ink-3);
+  transition: transform .2s ease, color .15s ease;
+}
+.rs-navitem:hover > .rs-navitem__caret { color: var(--rs-ink); }
+
+/* --- the panel -------------------------------------------------------- */
+/* left is negative by the row's own padding so the first child's label sits
+   on the same vertical as the parent label rather than indented from it. */
+.rs-nav .rs-subnav {
+  position: absolute; top: 100%; left: -1.1rem; margin-top: .7rem; z-index: 2;
+  display: grid; gap: .1rem;
+  min-width: 13rem; padding: .4rem;
+  background: var(--rs-card);
+  border: 1px solid var(--rs-rule);
+  border-radius: var(--rs-radius);
+  box-shadow: var(--rs-shadow-lg);
+  opacity: 0; visibility: hidden; transform: translateY(-.35rem);
+  transition: opacity .16s ease, transform .16s ease, visibility .16s;
+}
+
+/* An invisible bridge across the gap. Without it the pointer leaves the parent
+   before it reaches the panel and the whole cascade collapses mid-move. */
+.rs-nav .rs-subnav::before {
+  content: ''; position: absolute; left: 0; right: 0; top: -.75rem; height: .75rem;
+}
+
+/* A notch tying the first panel to the item it belongs to. Only the first -
+   flyouts sit beside their row, where a notch would point at nothing. */
+.rs-nav > .rs-navitem > .rs-subnav::after {
+  content: ''; position: absolute; top: -.3rem; left: 1.45rem;
+  width: .55rem; height: .55rem; background: var(--rs-card);
+  border-left: 1px solid var(--rs-rule); border-top: 1px solid var(--rs-rule);
+  transform: rotate(45deg);
+}
+
+.rs-nav .rs-navitem:hover > .rs-subnav,
+.rs-nav .rs-navitem:focus-within > .rs-subnav,
+.rs-nav .rs-navitem.is-open > .rs-subnav { opacity: 1; visibility: visible; transform: none; }
+
+.rs-nav > .rs-navitem:hover > .rs-navitem__caret,
+.rs-nav > .rs-navitem:focus-within > .rs-navitem__caret,
+.rs-nav > .rs-navitem.is-open > .rs-navitem__caret { transform: rotate(180deg); }
+
+/* --- rows inside a panel ---------------------------------------------- */
+.rs-nav .rs-subnav a {
+  display: block; padding: .5rem .7rem; border-radius: var(--rs-radius-sm);
+  white-space: nowrap; font-size: .9rem; color: var(--rs-ink-2);
+  transition: background .14s ease, color .14s ease;
+}
+.rs-nav .rs-subnav a::after { display: none; }
+.rs-nav .rs-subnav a:hover { background: var(--rs-paper-2); color: var(--rs-ink); }
+
+/* A row that is itself a parent: label left, arrow right, held highlighted
+   while its own panel is open so the trail you came down stays readable. */
+.rs-nav .rs-subnav .rs-navitem { display: flex; justify-content: space-between; align-items: center; gap: .4rem; }
+.rs-nav .rs-subnav .rs-navitem > a { flex: 1 1 auto; }
+.rs-nav .rs-subnav .rs-navitem > .rs-navitem__caret { transform: rotate(-90deg); margin-right: .5rem; }
+.rs-nav .rs-subnav .rs-navitem:hover > a,
+.rs-nav .rs-subnav .rs-navitem:focus-within > a,
+.rs-nav .rs-subnav .rs-navitem.is-open > a { background: var(--rs-paper-2); color: var(--rs-ink); }
+
+/* --- level two and deeper --------------------------------------------- */
+.rs-nav .rs-subnav .rs-subnav { top: -.45rem; left: 100%; margin: 0 0 0 .35rem; }
+.rs-nav .rs-subnav .rs-subnav::before { left: -.35rem; right: auto; top: 0; bottom: 0; width: .35rem; height: auto; }
+
+/* Flipped by script when a panel would otherwise run off the viewport. */
+.rs-nav .rs-subnav .rs-subnav.is-flipped { left: auto; right: 100%; margin: 0 .35rem 0 0; }
+.rs-nav .rs-subnav .rs-subnav.is-flipped::before { left: auto; right: -.35rem; }
+.rs-nav > .rs-navitem > .rs-subnav.is-flipped { left: auto; right: -1.1rem; }
+.rs-nav > .rs-navitem > .rs-subnav.is-flipped::after { left: auto; right: 1.45rem; }
+
+/* --- where you are ---------------------------------------------------- */
+.rs-nav .rs-subnav a.is-active { background: var(--rs-accent-sof); color: var(--rs-accent-hi); }
+.rs-nav > .rs-navitem.has-active > a { color: var(--rs-ink); }
+.rs-nav > .rs-navitem.has-active > a::after { transform: scaleX(1); }
+
 .rs-header__cta { display: flex; align-items: center; gap: .75rem; margin-left: 1.6rem; }
 .rs-header__cta .rs-btn { padding: .58rem 1.15rem; font-size: .9rem; }
 
@@ -270,6 +352,29 @@ em { font-style: italic; font-variation-settings: "SOFT" 40, "WONK" 1; }
   text-decoration: none; color: var(--rs-ink); font-size: .98rem;
 }
 .rs-drawer .rs-btn { margin-top: 1.25rem; border-bottom: 0; color: #fff; }
+
+/* The side menu shows the whole tree open and indented - a hover flyout inside a
+   panel the user already opened would be a tap for nothing. The rule line makes
+   the nesting legible without relying on indent alone, and compounds with depth
+   because each level sits inside the one above it. */
+.rs-drawer .rs-navitem { display: block; }
+.rs-drawer .rs-navitem__caret { display: none; }
+.rs-drawer .rs-navitem > a { font-weight: 500; }
+
+.rs-drawer .rs-subnav {
+  margin-left: .3rem; padding-left: .95rem;
+  border-left: 1px solid var(--rs-rule);
+}
+.rs-drawer .rs-subnav a {
+  font-size: .92rem; font-weight: 400; color: var(--rs-ink-2);
+  padding-block: .7rem;
+}
+/* The parent row below already draws a line; a second one under the last child
+   of a group reads as a stray rule. */
+.rs-drawer .rs-subnav > a:last-child,
+.rs-drawer .rs-subnav > .rs-navitem:last-child > a { border-bottom: 0; }
+
+.rs-drawer a.is-active { color: var(--rs-accent-hi); }
 
 @media (max-width: 1000px) {
   .rs-nav, .rs-header__cta { display: none; }
@@ -631,3 +736,36 @@ em { font-style: italic; font-variation-settings: "SOFT" 40, "WONK" 1; }
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
   .rs-reveal { opacity: 1; transform: none; }
 }
+
+/* --------------------------------------------------- catalogue picture ---
+   The card leads with the theme's own picture. Until one is uploaded the
+   placeholder holds the same 4/3 box, so a half-filled catalogue still lines
+   up row to row. */
+.rs-theme__shot {
+  border: 1px solid var(--rs-rule);
+  border-radius: var(--rs-radius);
+  overflow: hidden;
+  box-shadow: var(--rs-shadow);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.rs-theme:hover .rs-theme__shot { transform: translateY(-4px); box-shadow: var(--rs-shadow-lg); }
+
+.rs-theme__shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.rs-theme__shot-empty {
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .6rem;
+  background: var(--rs-paper-2);
+  color: var(--rs-ink-3);
+}
+.rs-theme__shot-empty svg { width: 2.25rem; height: 2.25rem; opacity: .55; }
+.rs-theme__shot-empty span { font-size: .78rem; letter-spacing: .02em; }

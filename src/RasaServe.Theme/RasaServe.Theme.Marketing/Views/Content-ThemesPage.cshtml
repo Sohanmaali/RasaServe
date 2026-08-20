@@ -1,23 +1,164 @@
-@*
-    Shape alternate: Content__ThemesPage.
-    The full theme catalogue as its own page. Site chrome lives in Views/Layout.cshtml.
+@using System.Text.RegularExpressions
+@using OrchardCore.ContentManagement
+@using OrchardCore.Media
+@inject IContentManager ContentManager
+@inject IMediaFileStore MediaFileStore
 
-    The cards below are static on purpose - these are designs we ship, not content
-    an editor manages. Each card is self-contained: the preview paints itself from
-    the --tp-* values in its own style attribute, so adding a theme means copying
-    one <article> and changing the tokens at the top of it.
+@functions {
+#nullable enable
 
-      --tp-bg      page background of the theme being previewed
-      --tp-ink     its text colour
-      --tp-accent  its accent (buttons, kicker, photo panel tint)
-      --tp-head    its heading font stack
-      --tp-radius  its corner radius
+    // One card on the page, already flattened out of the content item.
+    sealed class ThemeCard
+    {
+        public string Name { get; set; } = "";
+        public string Group { get; set; } = "other";
+        public string? GroupLabel { get; set; }
+        public string? Tag { get; set; }
+        public string? For { get; set; }
+        public string Slug { get; set; } = "";
+        public string? Image { get; set; }
+        public string? ImageAlt { get; set; }
+    }
 
-    data-theme-group must match a data-filter value on the buttons above, or the
-    card will never show when that trade is selected.
-*@
+    static string? Text(ContentItem item, Func<dynamic, dynamic?> select)
+    {
+        try
+        {
+            dynamic? node = select(item.Content);
+
+            if (node is null)
+            {
+                return null;
+            }
+
+            string? value = (string?)node;
+
+            return string.IsNullOrWhiteSpace(value) ? null : value;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    static List<string> Ids(ContentItem item, Func<dynamic, dynamic?> select)
+    {
+        var ids = new List<string>();
+
+        try
+        {
+            dynamic? node = select(item.Content);
+
+            if (node is not null)
+            {
+                foreach (var entry in node)
+                {
+                    string? id = (string?)entry;
+
+                    if (!string.IsNullOrWhiteSpace(id))
+                    {
+                        ids.Add(id);
+                    }
+                }
+            }
+        }
+        catch
+        {
+            // A field that was renamed or removed reads as no selection.
+        }
+
+        return ids;
+    }
+
+    static string Slugify(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return "other";
+        }
+
+        var slug = Regex.Replace(value.ToLowerInvariant(), "[^a-z0-9]+", "-").Trim('-');
+
+        return slug.Length == 0 ? "other" : slug;
+    }
+
+    static async Task<List<ThemeCard>> BuildCardsAsync(ContentItem page, IContentManager contentManager, IMediaFileStore mediaFileStore)
+    {
+        // The themes picked on this page, in the order the editor put them in.
+        var pickedIds = Ids(page, content => content.ThemesPage?.Themes?.ContentItemIds);
+
+        if (pickedIds.Count == 0)
+        {
+            return [];
+        }
+
+        var themesById = (await contentManager.GetAsync(pickedIds)).ToDictionary(x => x.ContentItemId);
+        var ordered = pickedIds.Where(themesById.ContainsKey).Select(id => themesById[id]).ToList();
+
+        // One round trip for every trade the picked themes point at.
+        var categoryIds = ordered
+            .Select(x => Ids(x, content => content.Theme?.ThemeCategorie?.ContentItemIds).FirstOrDefault())
+            .Where(x => x is not null)
+            .Select(x => x!)
+            .Distinct()
+            .ToList();
+
+        var categoryNames = new Dictionary<string, string?>();
+
+        if (categoryIds.Count > 0)
+        {
+            foreach (var category in await contentManager.GetAsync(categoryIds))
+            {
+                categoryNames[category.ContentItemId] = category.DisplayText;
+            }
+        }
+
+        var cards = new List<ThemeCard>();
+
+        foreach (var item in ordered)
+        {
+            var categoryId = Ids(item, content => content.Theme?.ThemeCategorie?.ContentItemIds).FirstOrDefault();
+
+            var categoryName = categoryId is not null && categoryNames.TryGetValue(categoryId, out var found)
+                ? found
+                : null;
+
+            var name = string.IsNullOrWhiteSpace(item.DisplayText)
+                ? Text(item, content => content.Theme?.Title?.Text) ?? "Untitled theme"
+                : item.DisplayText;
+
+            // A theme with no picture falls back to the placeholder panel below.
+            var imagePath = Ids(item, content => content.Theme?.ThemesImage?.Paths).FirstOrDefault();
+            var imageAlt = Ids(item, content => content.Theme?.ThemesImage?.MediaTexts).FirstOrDefault();
+
+            cards.Add(new ThemeCard
+            {
+                Name = name,
+                Group = Slugify(categoryName),
+                GroupLabel = categoryName,
+                Tag = Text(item, content => content.Theme?.Tag?.Text) ?? categoryName,
+                For = Text(item, content => content.Theme?.Tagline?.Text),
+                Slug = Text(item, content => content.Theme?.Slug?.Text) ?? Slugify(name),
+                Image = imagePath is null ? null : mediaFileStore.MapPathToPublicUrl(imagePath),
+                ImageAlt = string.IsNullOrWhiteSpace(imageAlt) ? $"{name} theme preview" : imageAlt,
+            });
+        }
+
+        return cards;
+    }
+}
+
 @{
     Title.AddSegment(new HtmlString("Themes"), "5");
+
+    var themes = await BuildCardsAsync((ContentItem)Model.ContentItem, ContentManager, MediaFileStore);
+
+    // Trades come from the themes on the page - no second list to keep in step.
+    var groups = themes
+        .Where(x => x.GroupLabel != null)
+        .GroupBy(x => x.Group)
+        .Select(g => new { g.Key, Label = g.First().GroupLabel })
+        .ToList();
 }
 
 <!-- ======================================================== header === -->
@@ -27,303 +168,58 @@
             <p class="rs-kicker">The catalogue</p>
             <h2>Every theme we build</h2>
             <p class="rs-lede">
-                Eight complete designs across four trades. Type, colour, spacing and page
-                structure are already decided &mdash; what changes is your words, your
+                @themes.Count complete designs across @groups.Count trades. Type, colour, spacing
+                and page structure are already decided &mdash; what changes is your words, your
                 photographs and your booking details.
             </p>
         </div>
 
         <div class="rs-filter" role="group" aria-label="Filter themes by trade">
             <button type="button" data-filter="all" aria-pressed="true">All themes</button>
-            <button type="button" data-filter="food" aria-pressed="false">Food &amp; drink</button>
-            <button type="button" data-filter="fit" aria-pressed="false">Fitness</button>
-            <button type="button" data-filter="beauty" aria-pressed="false">Beauty &amp; grooming</button>
-            <button type="button" data-filter="care" aria-pressed="false">Health</button>
-            <span class="rs-filter__count" data-filter-count role="status">8 themes</span>
+            @foreach (var g in groups)
+            {
+                <button type="button" data-filter="@g.Key" aria-pressed="false">@g.Label</button>
+            }
+            <span class="rs-filter__count" data-filter-count role="status">@themes.Count themes</span>
         </div>
 
         <div class="rs-gallery">
+            @foreach (var t in themes)
+            {
+                <article class="rs-theme rs-reveal" data-theme-group="@t.Group">
+                    <div class="rs-theme__shot">
+                        @if (t.Image != null)
+                        {
+                            <img src="@t.Image" alt="@t.ImageAlt" loading="lazy" decoding="async" />
+                        }
+                        else
+                        {
+                            <div class="rs-theme__shot-empty">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2" /><circle cx="8.5" cy="9.5" r="1.6" /><path d="m3.5 16.5 4.7-4.2a2 2 0 0 1 2.7 0l3.4 3.1a2 2 0 0 0 2.7 0l2.5-2.2" /></svg>
+                                <span>No preview image yet</span>
+                            </div>
+                        }
+                    </div>
 
-            <!-- ------------------------------------------------ Saffron -->
-            <article class="rs-theme rs-reveal" data-theme-group="food">
-                <div class="rs-tp rs-tp--tall" style="--tp-bg:#fbf6ee;--tp-ink:#1f1712;--tp-accent:#b4462a;--tp-head:'Fraunces', Georgia, serif;--tp-radius:6px">
-                    <div class="rs-tp__bar">
-                        <span class="rs-tp__brand">Saffron</span>
-                        <span class="rs-tp__nav"><span>Menu</span><span>Book</span><span>Find us</span></span>
+                    <div class="rs-theme__foot">
+                        <div>
+                            <h3 class="rs-theme__name">@t.Name</h3>
+                            <p class="rs-theme__for">@t.For</p>
+                        </div>
+                        <span class="rs-theme__tag">@t.Tag</span>
                     </div>
-                    <div class="rs-tp__hero">
-                        <div class="rs-tp__kicker">Modern Indian</div>
-                        <p class="rs-tp__title">Lunch, served until four</p>
-                        <span class="rs-tp__cta">Book a table</span>
-                    </div>
-                    <div class="rs-tp__strip" aria-hidden="true">
-                        <span class="rs-tp__cell"></span>
-                        <span class="rs-tp__cell">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v6a4 4 0 0 0 8 0V5M8 11v8M17 5c-1.5 2-2 4-2 6h4c0-2-.5-4-2-6zM17 11v8" /></svg>
-                        </span>
-                        <span class="rs-tp__cell"></span>
-                    </div>
-                </div>
 
-                <div class="rs-theme__foot">
-                    <div>
-                        <h3 class="rs-theme__name">Saffron</h3>
-                        <p class="rs-theme__for">Full-service dining rooms</p>
+                    <div class="rs-theme__actions">
+                        <a class="rs-link" href="@Url.Content("~/themes/" + t.Slug)">Preview theme</a>
+                        <a class="rs-link" href="@Url.Content("~/contact")">Get this site</a>
                     </div>
-                    <span class="rs-theme__tag">Restaurant</span>
-                </div>
+                </article>
+            }
 
-                <div class="rs-theme__actions">
-                    <a class="rs-link" href="@Url.Content("~/themes/saffron")">Preview theme</a>
-                    <a class="rs-link" href="@Url.Content("~/contact")">Get this site</a>
-                </div>
-            </article>
-
-            <!-- -------------------------------------------------- Crumb -->
-            <article class="rs-theme rs-reveal" data-theme-group="food">
-                <div class="rs-tp rs-tp--tall" style="--tp-bg:#fffdf6;--tp-ink:#33271a;--tp-accent:#c1873a;--tp-head:'Fraunces', Georgia, serif;--tp-radius:18px">
-                    <div class="rs-tp__bar">
-                        <span class="rs-tp__brand">Crumb</span>
-                        <span class="rs-tp__nav"><span>Bakes</span><span>Order</span><span>Visit</span></span>
-                    </div>
-                    <div class="rs-tp__hero">
-                        <div class="rs-tp__kicker">Baked each morning</div>
-                        <p class="rs-tp__title">Sourdough, out at seven</p>
-                        <span class="rs-tp__cta">See today's bakes</span>
-                    </div>
-                    <div class="rs-tp__strip" aria-hidden="true">
-                        <span class="rs-tp__cell"></span>
-                        <span class="rs-tp__cell">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v6a4 4 0 0 0 8 0V5M8 11v8M17 5c-1.5 2-2 4-2 6h4c0-2-.5-4-2-6zM17 11v8" /></svg>
-                        </span>
-                        <span class="rs-tp__cell"></span>
-                    </div>
-                </div>
-
-                <div class="rs-theme__foot">
-                    <div>
-                        <h3 class="rs-theme__name">Crumb</h3>
-                        <p class="rs-theme__for">Bakeries, caf&eacute;s, coffee bars</p>
-                    </div>
-                    <span class="rs-theme__tag">Bakery &amp; caf&eacute;</span>
-                </div>
-
-                <div class="rs-theme__actions">
-                    <a class="rs-link" href="@Url.Content("~/themes/crumb")">Preview theme</a>
-                    <a class="rs-link" href="@Url.Content("~/contact")">Get this site</a>
-                </div>
-            </article>
-
-            <!-- -------------------------------------------------- Forge -->
-            <article class="rs-theme rs-reveal" data-theme-group="fit">
-                <div class="rs-tp rs-tp--tall" style="--tp-bg:#141518;--tp-ink:#f2f3f5;--tp-accent:#cfe93f;--tp-head:'Instrument Sans', system-ui, sans-serif;--tp-radius:2px">
-                    <div class="rs-tp__bar">
-                        <span class="rs-tp__brand">Forge</span>
-                        <span class="rs-tp__nav"><span>Classes</span><span>Coaches</span><span>Join</span></span>
-                    </div>
-                    <div class="rs-tp__hero">
-                        <div class="rs-tp__kicker">Train hard</div>
-                        <p class="rs-tp__title">Built in the rack</p>
-                        <span class="rs-tp__cta">Start a trial</span>
-                    </div>
-                    <div class="rs-tp__strip" aria-hidden="true">
-                        <span class="rs-tp__cell"></span>
-                        <span class="rs-tp__cell">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10" /></svg>
-                        </span>
-                        <span class="rs-tp__cell"></span>
-                    </div>
-                </div>
-
-                <div class="rs-theme__foot">
-                    <div>
-                        <h3 class="rs-theme__name">Forge</h3>
-                        <p class="rs-theme__for">Barbell gyms, CrossFit boxes</p>
-                    </div>
-                    <span class="rs-theme__tag">Strength gym</span>
-                </div>
-
-                <div class="rs-theme__actions">
-                    <a class="rs-link" href="@Url.Content("~/themes/forge")">Preview theme</a>
-                    <a class="rs-link" href="@Url.Content("~/contact")">Get this site</a>
-                </div>
-            </article>
-
-            <!-- --------------------------------------------- Stillwater -->
-            <article class="rs-theme rs-reveal" data-theme-group="fit">
-                <div class="rs-tp rs-tp--tall" style="--tp-bg:#f2f5f0;--tp-ink:#263024;--tp-accent:#6d8b61;--tp-head:'Fraunces', Georgia, serif;--tp-radius:24px">
-                    <div class="rs-tp__bar">
-                        <span class="rs-tp__brand">Stillwater</span>
-                        <span class="rs-tp__nav"><span>Schedule</span><span>Teachers</span><span>Rates</span></span>
-                    </div>
-                    <div class="rs-tp__hero">
-                        <div class="rs-tp__kicker">Slow practice</div>
-                        <p class="rs-tp__title">Begin where you are</p>
-                        <span class="rs-tp__cta">Book a class</span>
-                    </div>
-                    <div class="rs-tp__strip" aria-hidden="true">
-                        <span class="rs-tp__cell"></span>
-                        <span class="rs-tp__cell">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10" /></svg>
-                        </span>
-                        <span class="rs-tp__cell"></span>
-                    </div>
-                </div>
-
-                <div class="rs-theme__foot">
-                    <div>
-                        <h3 class="rs-theme__name">Stillwater</h3>
-                        <p class="rs-theme__for">Yoga, pilates, breathwork studios</p>
-                    </div>
-                    <span class="rs-theme__tag">Yoga &amp; pilates</span>
-                </div>
-
-                <div class="rs-theme__actions">
-                    <a class="rs-link" href="@Url.Content("~/themes/stillwater")">Preview theme</a>
-                    <a class="rs-link" href="@Url.Content("~/contact")">Get this site</a>
-                </div>
-            </article>
-
-            <!-- ----------------------------------------------- Lumière -->
-            <article class="rs-theme rs-reveal" data-theme-group="beauty">
-                <div class="rs-tp rs-tp--tall" style="--tp-bg:#faf4f4;--tp-ink:#261a1d;--tp-accent:#a8617a;--tp-head:'Fraunces', Georgia, serif;--tp-radius:0px">
-                    <div class="rs-tp__bar">
-                        <span class="rs-tp__brand">Lumi&egrave;re</span>
-                        <span class="rs-tp__nav"><span>Services</span><span>Team</span><span>Prices</span></span>
-                    </div>
-                    <div class="rs-tp__hero">
-                        <div class="rs-tp__kicker">Colour &amp; cut</div>
-                        <p class="rs-tp__title">The chair is yours</p>
-                        <span class="rs-tp__cta">Reserve</span>
-                    </div>
-                    <div class="rs-tp__strip" aria-hidden="true">
-                        <span class="rs-tp__cell"></span>
-                        <span class="rs-tp__cell">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l10 12M17 4L7 16M6.5 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17.5 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" /></svg>
-                        </span>
-                        <span class="rs-tp__cell"></span>
-                    </div>
-                </div>
-
-                <div class="rs-theme__foot">
-                    <div>
-                        <h3 class="rs-theme__name">Lumi&egrave;re</h3>
-                        <p class="rs-theme__for">Hair salons and colourists</p>
-                    </div>
-                    <span class="rs-theme__tag">Hair salon</span>
-                </div>
-
-                <div class="rs-theme__actions">
-                    <a class="rs-link" href="@Url.Content("~/themes/lumiere")">Preview theme</a>
-                    <a class="rs-link" href="@Url.Content("~/contact")">Get this site</a>
-                </div>
-            </article>
-
-            <!-- ----------------------------------------------- Ironclad -->
-            <article class="rs-theme rs-reveal" data-theme-group="beauty">
-                <div class="rs-tp rs-tp--tall" style="--tp-bg:#17150f;--tp-ink:#f0eae0;--tp-accent:#c9a227;--tp-head:'Fraunces', Georgia, serif;--tp-radius:2px">
-                    <div class="rs-tp__bar">
-                        <span class="rs-tp__brand">Ironclad</span>
-                        <span class="rs-tp__nav"><span>Cuts</span><span>Shaves</span><span>Shop</span></span>
-                    </div>
-                    <div class="rs-tp__hero">
-                        <div class="rs-tp__kicker">Est. cut &amp; shave</div>
-                        <p class="rs-tp__title">Sharp, every time</p>
-                        <span class="rs-tp__cta">Book a chair</span>
-                    </div>
-                    <div class="rs-tp__strip" aria-hidden="true">
-                        <span class="rs-tp__cell"></span>
-                        <span class="rs-tp__cell">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l10 12M17 4L7 16M6.5 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17.5 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" /></svg>
-                        </span>
-                        <span class="rs-tp__cell"></span>
-                    </div>
-                </div>
-
-                <div class="rs-theme__foot">
-                    <div>
-                        <h3 class="rs-theme__name">Ironclad</h3>
-                        <p class="rs-theme__for">Barbers and grooming rooms</p>
-                    </div>
-                    <span class="rs-theme__tag">Barber shop</span>
-                </div>
-
-                <div class="rs-theme__actions">
-                    <a class="rs-link" href="@Url.Content("~/themes/ironclad")">Preview theme</a>
-                    <a class="rs-link" href="@Url.Content("~/contact")">Get this site</a>
-                </div>
-            </article>
-
-            <!-- ---------------------------------------------- Northline -->
-            <article class="rs-theme rs-reveal" data-theme-group="care">
-                <div class="rs-tp rs-tp--tall" style="--tp-bg:#f4f7fa;--tp-ink:#17202b;--tp-accent:#2e6fa8;--tp-head:'Instrument Sans', system-ui, sans-serif;--tp-radius:12px">
-                    <div class="rs-tp__bar">
-                        <span class="rs-tp__brand">Northline</span>
-                        <span class="rs-tp__nav"><span>Services</span><span>Team</span><span>Contact</span></span>
-                    </div>
-                    <div class="rs-tp__hero">
-                        <div class="rs-tp__kicker">Care, close by</div>
-                        <p class="rs-tp__title">Appointments this week</p>
-                        <span class="rs-tp__cta">Book online</span>
-                    </div>
-                    <div class="rs-tp__strip" aria-hidden="true">
-                        <span class="rs-tp__cell"></span>
-                        <span class="rs-tp__cell">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14" /></svg>
-                        </span>
-                        <span class="rs-tp__cell"></span>
-                    </div>
-                </div>
-
-                <div class="rs-theme__foot">
-                    <div>
-                        <h3 class="rs-theme__name">Northline</h3>
-                        <p class="rs-theme__for">GP practices and clinics</p>
-                    </div>
-                    <span class="rs-theme__tag">Family clinic</span>
-                </div>
-
-                <div class="rs-theme__actions">
-                    <a class="rs-link" href="@Url.Content("~/themes/northline")">Preview theme</a>
-                    <a class="rs-link" href="@Url.Content("~/contact")">Get this site</a>
-                </div>
-            </article>
-
-            <!-- -------------------------------------------- Brightsmile -->
-            <article class="rs-theme rs-reveal" data-theme-group="care">
-                <div class="rs-tp rs-tp--tall" style="--tp-bg:#ffffff;--tp-ink:#132329;--tp-accent:#28a099;--tp-head:'Instrument Sans', system-ui, sans-serif;--tp-radius:20px">
-                    <div class="rs-tp__bar">
-                        <span class="rs-tp__brand">Brightsmile</span>
-                        <span class="rs-tp__nav"><span>Treatments</span><span>Fees</span><span>Visit</span></span>
-                    </div>
-                    <div class="rs-tp__hero">
-                        <div class="rs-tp__kicker">Gentle dentistry</div>
-                        <p class="rs-tp__title">Something to smile about</p>
-                        <span class="rs-tp__cta">Request a visit</span>
-                    </div>
-                    <div class="rs-tp__strip" aria-hidden="true">
-                        <span class="rs-tp__cell"></span>
-                        <span class="rs-tp__cell">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14" /></svg>
-                        </span>
-                        <span class="rs-tp__cell"></span>
-                    </div>
-                </div>
-
-                <div class="rs-theme__foot">
-                    <div>
-                        <h3 class="rs-theme__name">Brightsmile</h3>
-                        <p class="rs-theme__for">Dentists and orthodontists</p>
-                    </div>
-                    <span class="rs-theme__tag">Dental practice</span>
-                </div>
-
-                <div class="rs-theme__actions">
-                    <a class="rs-link" href="@Url.Content("~/themes/brightsmile")">Preview theme</a>
-                    <a class="rs-link" href="@Url.Content("~/contact")">Get this site</a>
-                </div>
-            </article>
-
+            @if (themes.Count == 0)
+            {
+                <p class="rs-lede">No themes have been added to this page yet.</p>
+            }
         </div>
     </div>
 </section>

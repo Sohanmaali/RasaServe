@@ -1,0 +1,13 @@
+@*
+    Shape alternate: Menu__MainMenu, from the "Main Menu" content item's display
+    text (Orchard formats it into the shape differentiator).
+
+    The default Menu.cshtml wraps its items in <nav><ul class="list-group">. The
+    header already supplies its own wrapper - .rs-nav on the bar, .rs-drawer on
+    the mobile panel - and both style bare <a> children, so this template emits
+    the items and nothing else. That is what lets one menu render in both places.
+*@
+@foreach (var item in Model.Items)
+{
+    @await DisplayAsync(item)
+}

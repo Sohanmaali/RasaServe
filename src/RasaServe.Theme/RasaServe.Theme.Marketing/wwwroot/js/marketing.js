@@ -61,6 +61,97 @@
     });
   }
 
+  /* ------------------------------------------------------------- menus --- */
+
+  /* The cascade itself is CSS - hover and :focus-within open it, so it works
+     with this file absent. What is added here is what CSS cannot know: which
+     branch you are currently in, what to do on a device with no hover, and
+     whether a panel is about to fall off the screen. */
+
+  function menus() {
+    var roots = all('[data-rs-nav], [data-rs-drawer]');
+    if (!roots.length) { return; }
+
+    var here = (location.pathname.replace(/[/]+$/, '') || '/').toLowerCase();
+
+    // Mark the current page and every ancestor of it, so a collapsed branch
+    // still shows that the page you are on lives inside it.
+    roots.forEach(function (root) {
+      all('a[href]', root).forEach(function (link) {
+        var url;
+        try { url = new URL(link.getAttribute('href'), location.href); } catch (e) { return; }
+        if (url.origin !== location.origin) { return; }
+        if (url.hash && url.pathname === location.pathname) { return; }
+
+        var path = (url.pathname.replace(/[/]+$/, '') || '/').toLowerCase();
+        if (path !== here) { return; }
+
+        link.classList.add('is-active');
+
+        var node = link.parentElement;
+        while (node && node !== root) {
+          if (node.classList.contains('rs-navitem')) { node.classList.add('has-active'); }
+          node = node.parentElement;
+        }
+      });
+    });
+
+    var bar = document.querySelector('[data-rs-nav]');
+    if (!bar) { return; }
+
+    var parents = all('.rs-navitem', bar);
+
+    function closeAll(except) {
+      parents.forEach(function (item) {
+        if (item !== except && !item.contains(except)) { item.classList.remove('is-open'); }
+      });
+    }
+
+    // A panel opening near the right edge is flipped to the other side of its
+    // row. Measured on open because the width depends on the longest label.
+    function place(item) {
+      var panel = item.querySelector(':scope > .rs-subnav');
+      if (!panel) { return; }
+      panel.classList.remove('is-flipped');
+      if (panel.getBoundingClientRect().right > window.innerWidth - 8) {
+        panel.classList.add('is-flipped');
+      }
+    }
+
+    parents.forEach(function (item) {
+      item.addEventListener('mouseenter', function () { place(item); });
+      item.addEventListener('focusin', function () { place(item); });
+    });
+
+    // Touch and pen: there is no hover, so the first tap on a parent opens it
+    // rather than following the link. A second tap navigates as usual.
+    if (window.matchMedia('(hover: none)').matches) {
+      parents.forEach(function (item) {
+        var link = item.querySelector(':scope > a');
+        if (!link) { return; }
+
+        link.addEventListener('click', function (event) {
+          if (item.classList.contains('is-open')) { return; }
+          event.preventDefault();
+          closeAll(item);
+          item.classList.add('is-open');
+          place(item);
+        });
+      });
+
+      document.addEventListener('click', function (event) {
+        if (!event.target.closest('.rs-navitem')) { closeAll(null); }
+      });
+    }
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') { return; }
+      closeAll(null);
+      var open = document.activeElement && document.activeElement.closest('.rs-navitem');
+      if (open) { var a = open.querySelector(':scope > a'); if (a) { a.focus(); } }
+    });
+  }
+
   /* ---------------------------------------------------------- scrollspy --- */
 
   function scrollSpy() {
@@ -265,6 +356,7 @@
   function boot() {
     stickyHeader();
     mobileMenu();
+    menus();
     scrollSpy();
     catalogueFilter();
     billingToggle();

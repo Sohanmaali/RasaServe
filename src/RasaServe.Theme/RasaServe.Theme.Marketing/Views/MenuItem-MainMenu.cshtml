@@ -1,0 +1,38 @@
+@*
+    Shape alternate: MenuItem__MainMenu.
+
+    The default MenuItem.cshtml builds <li> and nests children in a <ul>. The
+    header styles bare anchors instead, so this emits the link on its own when an
+    item has no children, and wraps parent + children in .rs-navitem when it does.
+
+    Note there is deliberately no MenuItemLink alternate in this theme. The link
+    itself is left to the module's per-content-type templates
+    (MenuItemLink-LinkMenuItem, -ContentMenuItem, -HtmlMenuItem) because those are
+    what read the item's part to work out its href. A MenuItemLink__MainMenu
+    template would outrank all of them - menu-name alternates are added after
+    content-type ones - and every link would come out empty.
+
+    Children recurse through this same template, so depth is not limited to two.
+*@
+@{
+    var hasItems = (bool)Model.HasItems;
+}
+
+@if (!hasItems)
+{
+    @await DisplayAsAsync(Model, "MenuItemLink")
+}
+else
+{
+    <div class="rs-navitem" data-rs-navitem>
+        @await DisplayAsAsync(Model, "MenuItemLink")
+        <svg class="rs-navitem__caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+
+        <div class="rs-subnav">
+            @foreach (var item in Model.Items)
+            {
+                @await DisplayAsync(item)
+            }
+        </div>
+    </div>
+}
