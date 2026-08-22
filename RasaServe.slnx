@@ -2,19 +2,25 @@
   <Folder Name="/build/">
     <File Path="Directory.Build.props" />
     <File Path="Directory.Packages.props" />
+    <File Path="src/RasaServe.Build/Dependencies.AspNetCore.props" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/RasaServe.App/RasaServe.App.csproj" Id="b92b8f6f-2e5d-4318-8798-ad70294a0000" />
   </Folder>
   <Folder Name="/src/RasaServe.Abstraction/" />
   <Folder Name="/src/RasaServe.Base/" />
-  <Folder Name="/src/RasaServe.Core/" />
+  <Folder Name="/src/RasaServe.Core/">
+    <Project Path="src/RasaServe.Core/RasaServe.User/RasaServe.User.csproj" Id="67314ff1-f4be-4aed-b9e1-c7c69369147e" />
+  </Folder>
   <Folder Name="/src/RasaServe.Platform/" />
   <Folder Name="/src/RasaServe.Theme/">
     <Project Path="src/RasaServe.Theme/RasaServe.Admin.Theme/RasaServe.Admin.Theme.csproj" Id="457351d7-68c4-4ab8-81f3-55d8a30c501f" />
     <Project Path="src/RasaServe.Theme/RasaServe.Theme.Admin/RasaServe.Theme.Admin.csproj" Id="d2c7e4ac-3c9a-436d-92c1-4ca4a09b281f" />
     <Project Path="src/RasaServe.Theme/RasaServe.Theme.Marketing/RasaServe.Theme.Marketing.csproj" Id="a293cb9c-6624-4faa-912e-584f4dfefefe" />
     <Project Path="src/RasaServe.Theme/RasaServe.Theme.Restaurant/RasaServe.Theme.Restaurant.csproj" Id="f1324821-13ab-4263-bede-9371263416f0" />
+  </Folder>
+  <Folder Name="/src/RasaServe/">
+    <Project Path="src/RasaServe/RasaServe.Resources/RasaServe.Resources.csproj" Id="6644a6cf-b9c4-4c8f-a4eb-3144268fc41f" />
   </Folder>
   <Folder Name="/tests/" />
 </Solution>

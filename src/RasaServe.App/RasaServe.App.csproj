@@ -11,13 +11,13 @@
 		<PackageReference Include="OrchardCore.Logging.NLog" />
 	</ItemGroup>
 
-	<!-- Themes must be referenced by the host app, otherwise Orchard Core never
-	     discovers them (and their Recipes/*.json never reach the setup screen). -->
 	<ItemGroup>
+		<ProjectReference Include="..\RasaServe.Core\RasaServe.User\RasaServe.User.csproj" />
 		<ProjectReference Include="..\RasaServe.Theme\RasaServe.Admin.Theme\RasaServe.Admin.Theme.csproj" />
 		<ProjectReference Include="..\RasaServe.Theme\RasaServe.Theme.Admin\RasaServe.Theme.Admin.csproj" />
 		<ProjectReference Include="..\RasaServe.Theme\RasaServe.Theme.Marketing\RasaServe.Theme.Marketing.csproj" />
 		<ProjectReference Include="..\RasaServe.Theme\RasaServe.Theme.Restaurant\RasaServe.Theme.Restaurant.csproj" />
+		<ProjectReference Include="..\RasaServe\RasaServe.Resources\RasaServe.Resources.csproj" />
 	</ItemGroup>
 
 </Project>

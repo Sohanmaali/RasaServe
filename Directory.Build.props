@@ -1,12 +1,29 @@
 <Project>
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <LangVersion>12.0</LangVersion>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <NoWarn>$(NoWarn);CS1591</NoWarn>
-  </PropertyGroup>
+
+	<Import Project="src\RasaServe.Build\Dependencies.AspNetCore.props" />
+
+	<PropertyGroup>
+		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+		<EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+		<!-- Keep XML documentation warnings as warnings -->
+		<WarningsNotAsErrors>CS1591</WarningsNotAsErrors>
+
+		<Version>1.3.0.0</Version>
+		<AccelerateBuildsInVisualStudio>true</AccelerateBuildsInVisualStudio>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!--
+        <PackageReference Include="Lombiq.Analyzers">
+            <PrivateAssets>all</PrivateAssets>
+        </PackageReference>
+        -->
+	</ItemGroup>
+
+	<PropertyGroup>
+		<NoWarn>$(NoWarn);CA2007;CA1848;CA2227;MA0016;IDE0028;IDE0305;IDE0079;S1227</NoWarn>
+	</PropertyGroup>
+
 </Project>

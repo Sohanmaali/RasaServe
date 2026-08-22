@@ -54,7 +54,9 @@
         "OrchardCore.Widgets",
         "RasaServe.Theme.Marketing",
         "RasaServe.Admin.Theme",
-        "SafeMode"
+        "SafeMode",
+
+        "RasaServe.User"
       ]
     },
     {

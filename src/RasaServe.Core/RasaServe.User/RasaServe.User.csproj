@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+	<PropertyGroup>
+		<AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+		<LangVersion>12.0</LangVersion>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="OrchardCore" />
+		<PackageReference Include="OrchardCore.Admin.Abstractions" />
+		<PackageReference Include="OrchardCore.ContentManagement" />
+		<PackageReference Include="OrchardCore.DisplayManagement" />
+		<PackageReference Include="OrchardCore.Email" />
+		<PackageReference Include="OrchardCore.Email.Abstractions" />
+		<PackageReference Include="OrchardCore.Email.Core" />
+		<PackageReference Include="OrchardCore.Module.Targets" />
+		<PackageReference Include="OrchardCore.Recipes.Abstractions" />
+		<PackageReference Include="OrchardCore.ResourceManagement" />
+		<PackageReference Include="OrchardCore.Users" />
+		<PackageReference Include="OrchardCore.Users.Core" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\..\RasaServe\RasaServe.Resources\RasaServe.Resources.csproj" />
+	</ItemGroup>
+</Project>
