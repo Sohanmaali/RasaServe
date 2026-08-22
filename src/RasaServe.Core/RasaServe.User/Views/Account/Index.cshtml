@@ -1,0 +1,151 @@
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body p-4 p-md-5">
+
+                    <!-- Profile Header -->
+                    <div class="d-flex flex-column flex-md-row
+                                align-items-center align-items-md-start
+                                gap-4 mb-4">
+
+                        <div class="rounded-circle bg-dark text-white
+                                    d-flex align-items-center justify-content-center
+                                    flex-shrink-0"
+                             style="width: 90px; height: 90px;">
+
+                            <i class="fa-solid fa-user fa-2x"></i>
+                        </div>
+
+                        <div class="text-center text-md-start">
+                            <h1 class="h3 fw-bold mb-1">
+                                @Model?.FirstName @Model?.LastName
+                            </h1>
+
+                            <p class="text-body-secondary mb-2">
+                                @Model?.Email
+                            </p>
+
+                            <span class="badge text-bg-success">
+                                <i class="fa-solid fa-circle-check me-1"></i>
+                                Active
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <hr class="mb-4">
+
+                    <!-- Account Information -->
+                    <h2 class="h5 fw-bold mb-3">
+                        Account Information
+                    </h2>
+
+                    <div class="row g-3">
+
+                        <!-- Username -->
+                        <div class="col-md-6">
+                            <label class="form-label text-body-secondary small">
+                                Username
+                            </label>
+
+                            <div class="form-control bg-body-tertiary">
+                                "Model?.UserName"
+                            </div>
+                        </div>
+
+                        <!-- User ID -->
+                        <div class="col-md-6">
+                            <label class="form-label text-body-secondary small">
+                                User ID
+                            </label>
+
+                            <div class="form-control bg-body-tertiary">
+                                "Model?.UserId"
+                            </div>
+                        </div>
+
+                        <!-- First Name -->
+                        <div class="col-md-6">
+                            <label class="form-label text-body-secondary small">
+                                First Name
+                            </label>
+
+                            <div class="form-control bg-body-tertiary">
+                                "Model?.FirstName"
+                            </div>
+                        </div>
+
+                        <!-- Last Name -->
+                        <div class="col-md-6">
+                            <label class="form-label text-body-secondary small">
+                                Last Name
+                            </label>
+
+                            <div class="form-control bg-body-tertiary">
+                                "Model?.LastName"
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="col-md-6">
+                            <label class="form-label text-body-secondary small">
+                                Email Address
+                            </label>
+
+                            <div class="form-control bg-body-tertiary">
+                                "Model.Email"
+                            </div>
+                        </div>
+
+                        <!-- Mobile -->
+                        <div class="col-md-6">
+                            <label class="form-label text-body-secondary small">
+                                Mobile Number
+                            </label>
+
+                            <div class="form-control bg-body-tertiary">
+                                "Model.MobileNumber
+"                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="d-flex flex-column flex-sm-row
+                                justify-content-end gap-2
+                                mt-4 pt-4 border-top">
+
+                        <a asp-controller="Account"
+                           asp-action="EditProfile"
+                           asp-area="RasaServe.User"
+                           class="btn btn-dark">
+                            <i class="fa-solid fa-pen me-2"></i>
+                            Edit Profile
+                        </a>
+
+                        <form asp-area="OrchardCore.Users"
+                              asp-controller="Account"
+                              asp-action="LogOff"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit"
+                                    class="btn btn-outline-danger">
+                                <i class="fa-solid fa-right-from-bracket me-2"></i>
+                                Logout
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -7,7 +7,11 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="OrchardCore.Application.Cms.Targets" />
+		<!-- Cms.Core.Targets excludes the built-in Orchard Core front-end themes
+		     (TheTheme, TheBlogTheme, TheAgencyTheme, TheComingSoonTheme) and the
+		     setup recipes they ship, so setup only offers the RasaServe recipe. -->
+		<PackageReference Include="OrchardCore.Application.Cms.Core.Targets" />
+		<PackageReference Include="OrchardCore.Translations.All" />
 		<PackageReference Include="OrchardCore.Logging.NLog" />
 	</ItemGroup>
 

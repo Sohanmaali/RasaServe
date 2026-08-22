@@ -5,7 +5,8 @@
 	</PropertyGroup>
 
 	<ItemGroup Label="Orchard Core">
-		<PackageVersion Include="OrchardCore.Application.Cms.Targets" Version="3.0.1" />
+		<PackageVersion Include="OrchardCore.Application.Cms.Core.Targets" Version="3.0.1" />
+		<PackageVersion Include="OrchardCore.Translations.All"            Version="3.0.0" />
 		<PackageVersion Include="OrchardCore.Module.Targets"          Version="3.0.1" />
 		<PackageVersion Include="OrchardCore.Theme.Targets"           Version="3.0.1" />
 		<PackageVersion Include="OrchardCore.ContentManagement"       Version="3.0.1" />

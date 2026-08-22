@@ -15,4 +15,6 @@ public interface IUserHelper
     /// <param name="userId">The unique identifier of the user.</param>
     /// <returns>A task representing the asynchronous operation.</returns>
     Task CreateUserAsync(RegistrationViewModel model, string userId);
+
+    Task<AccountViewModel> GetUserDetailById(string userId);
 }
