@@ -1,0 +1,2034 @@
+{
+  "name": "Saffron",
+  "displayName": "Saffron — Restaurant Site",
+  "description": "Ready to use restaurant website: home, menu, about, gallery, reservations and contact, all built from widgets.",
+  "author": "The RasaServe Team",
+  "website": "https://rasaserve.net",
+  "version": "1.0.0",
+  "issetuprecipe": true,
+  "categories": [
+    "restaurant",
+    "food-and-drink"
+  ],
+  "tags": [
+    "RasaServe",
+    "Restaurant",
+    "Saffron"
+  ],
+  "steps": [
+    {
+      "name": "feature",
+      "enable": [
+        "OrchardCore.HomeRoute",
+        "OrchardCore.Admin",
+        "OrchardCore.Diagnostics",
+        "OrchardCore.DynamicCache",
+        "OrchardCore.Features",
+        "OrchardCore.Navigation",
+        "OrchardCore.Recipes",
+        "OrchardCore.Resources",
+        "OrchardCore.Roles",
+        "OrchardCore.Security",
+        "OrchardCore.Settings",
+        "OrchardCore.Themes",
+        "OrchardCore.Users",
+        "OrchardCore.Alias",
+        "OrchardCore.Autoroute",
+        "OrchardCore.Html",
+        "OrchardCore.ContentFields",
+        "OrchardCore.ContentPreview",
+        "OrchardCore.Contents",
+        "OrchardCore.ContentTypes",
+        "OrchardCore.CustomSettings",
+        "OrchardCore.Flows",
+        "OrchardCore.Layers",
+        "OrchardCore.Lists",
+        "OrchardCore.Markdown",
+        "OrchardCore.Media",
+        "OrchardCore.Menu",
+        "OrchardCore.Placements",
+        "OrchardCore.Queries",
+        "OrchardCore.Rules",
+        "OrchardCore.Title",
+        "OrchardCore.Templates",
+        "OrchardCore.Widgets",
+        "OrchardCore.Email",
+        "RasaServe.Theme.Restaurant.Saffron",
+        "RasaServe.Admin.Theme",
+        "RasaServe.User"
+      ]
+    },
+    {
+      "name": "themes",
+      "admin": "RasaServe.Admin.Theme",
+      "site": "RasaServe.Theme.Restaurant.Saffron"
+    },
+    {
+      // Renders the login page with the site theme so the restaurant branding is kept.
+      "name": "Settings",
+      "LoginSettings": {
+        "UseSiteTheme": true
+      }
+    },
+    {
+      // Permissions are added as the operational modules land; see Doc §2 and §5.
+      "name": "Roles",
+      "Roles": [
+        {
+          "Name": "Restaurant Owner",
+          "Description": "Full control of the restaurant: locations, menu, website, staff and billing.",
+          "Permissions": []
+        },
+        {
+          "Name": "Restaurant Manager",
+          "Description": "Day to day operations: menu availability, reservations, tables, opening hours and promotions.",
+          "Permissions": []
+        },
+        {
+          "Name": "Staff",
+          "Description": "Reservation list, table status and limited menu availability toggles for one location.",
+          "Permissions": []
+        }
+      ]
+    },
+    {
+      "name": "ContentDefinition",
+      "ContentTypes": [
+        {
+          // The static Saffron landing page. Rendered by Views/Content-LandingPage.cshtml,
+          // which carries its own markup, so the type holds no fields.
+          "Name": "LandingPage",
+          "DisplayName": "Landing Page",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true,
+              "ThumbnailPath": "~/OrchardCore.ContentTypes/placeholder.png"
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "LandingPage",
+              "Name": "LandingPage",
+              "Settings": {}
+            },
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "DisplayName": "Autoroute",
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ ContentItem.DisplayText | slugify }}",
+                  "ShowHomepageOption": true,
+                  "AllowUpdatePath": true,
+                  "AllowDisabled": false,
+                  "AllowRouteContainedItems": false,
+                  "ManageContainedItemRoutes": false,
+                  "AllowAbsolutePath": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "RestaurantPage",
+          "DisplayName": "Restaurant Page",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true,
+              "ThumbnailPath": "~/OrchardCore.ContentTypes/placeholder.png"
+            },
+            "FullTextAspectSettings": {
+              "IncludeFullTextTemplate": false,
+              "IncludeBodyAspect": true,
+              "IncludeDisplayText": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "DisplayName": "Autoroute",
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ ContentItem.DisplayText | slugify }}",
+                  "ShowHomepageOption": true,
+                  "AllowUpdatePath": true,
+                  "AllowDisabled": false,
+                  "AllowRouteContainedItems": false,
+                  "ManageContainedItemRoutes": false,
+                  "AllowAbsolutePath": false
+                }
+              }
+            },
+            {
+              "PartName": "FlowPart",
+              "Name": "FlowPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "DisplayName": "Sections",
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Menu",
+          "DisplayName": "Menu",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": false,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AliasPart",
+              "Name": "AliasPart",
+              "Settings": {
+                "AliasPartSettings": {
+                  "Pattern": "{{ ContentItem | display_text | slugify }}"
+                },
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "PartName": "MenuPart",
+              "Name": "MenuPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "PartName": "MenuItemsListPart",
+              "Name": "MenuItemsListPart",
+              "Settings": {}
+            }
+          ]
+        },
+        {
+          "Name": "LinkMenuItem",
+          "DisplayName": "Link Menu Item",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Stereotype": "MenuItem"
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "LinkMenuItemPart",
+              "Name": "LinkMenuItemPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "LinkMenuItem",
+              "Name": "LinkMenuItem",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "PartName": "MenuItemPermissionPart",
+              "Name": "MenuItemPermissionPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "HeroWidget",
+          "DisplayName": "Hero",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Stereotype": "Widget",
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": false,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "HeroWidget",
+              "Name": "HeroWidget",
+              "Settings": {}
+            }
+          ]
+        },
+        {
+          "Name": "AboutWidget",
+          "DisplayName": "About",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Stereotype": "Widget",
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": false,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "AboutWidget",
+              "Name": "AboutWidget",
+              "Settings": {}
+            },
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "DisplayName": "Body",
+                  "Position": "1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "MenuBoardWidget",
+          "DisplayName": "Menu Board",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Stereotype": "Widget",
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": false,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "MenuBoardWidget",
+              "Name": "MenuBoardWidget",
+              "Settings": {}
+            }
+          ]
+        },
+        {
+          "Name": "FeaturedMenuWidget",
+          "DisplayName": "Featured Menu",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Stereotype": "Widget",
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": false,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "FeaturedMenuWidget",
+              "Name": "FeaturedMenuWidget",
+              "Settings": {}
+            }
+          ]
+        },
+        {
+          "Name": "GalleryWidget",
+          "DisplayName": "Gallery",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Stereotype": "Widget",
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": false,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "GalleryWidget",
+              "Name": "GalleryWidget",
+              "Settings": {}
+            }
+          ]
+        },
+        {
+          "Name": "OpeningHoursWidget",
+          "DisplayName": "Opening Hours",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Stereotype": "Widget",
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": false,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "OpeningHoursWidget",
+              "Name": "OpeningHoursWidget",
+              "Settings": {}
+            }
+          ]
+        },
+        {
+          "Name": "LocationWidget",
+          "DisplayName": "Location",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Stereotype": "Widget",
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": false,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "LocationWidget",
+              "Name": "LocationWidget",
+              "Settings": {}
+            }
+          ]
+        },
+        {
+          "Name": "ReservationCtaWidget",
+          "DisplayName": "Reservation CTA",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Stereotype": "Widget",
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": false,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "ReservationCtaWidget",
+              "Name": "ReservationCtaWidget",
+              "Settings": {}
+            }
+          ]
+        },
+        {
+          "Name": "TestimonialWidget",
+          "DisplayName": "Testimonial",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Stereotype": "Widget",
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": false,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TestimonialWidget",
+              "Name": "TestimonialWidget",
+              "Settings": {}
+            }
+          ]
+        },
+        {
+          "Name": "PromotionBannerWidget",
+          "DisplayName": "Promotion Banner",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Stereotype": "Widget",
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": false,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "PromotionBannerWidget",
+              "Name": "PromotionBannerWidget",
+              "Settings": {}
+            }
+          ]
+        },
+        {
+          "Name": "ContactWidget",
+          "DisplayName": "Contact",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Stereotype": "Widget",
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": false,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "ContactWidget",
+              "Name": "ContactWidget",
+              "Settings": {}
+            }
+          ]
+        }
+      ],
+      "ContentParts": [
+        {
+          "Name": "LandingPage",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "TitlePart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Reusable": false,
+              "Description": "Provides a Title for your content item.",
+              "DefaultPosition": "0"
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "AutoroutePart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Reusable": false,
+              "Description": "Provides a custom url for your content item."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "AliasPart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Reusable": false,
+              "Description": "Provides a way to define custom aliases for content items."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "FlowPart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Reusable": false,
+              "Description": "Provides a customizable body for your content item where you can build a content structure with widgets."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "HtmlBodyPart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Reusable": false,
+              "Description": "Provides an HTML Body for your content item."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "MenuPart",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "MenuItemPart",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "LinkMenuItemPart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Description": "Provides a menu link behavior for your content item."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "MenuItemPermissionPart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Description": "Provides a permission for the menu item."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "HeroWidget",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Heading",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Heading",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {
+                  "Required": true
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Subheading",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Subheading",
+                  "Editor": "TextArea",
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "FieldName": "MediaField",
+              "Name": "BackgroundImage",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Background Image",
+                  "Position": "2"
+                },
+                "MediaFieldSettings": {
+                  "Multiple": false,
+                  "AllowMediaText": true
+                }
+              }
+            },
+            {
+              "FieldName": "LinkField",
+              "Name": "PrimaryButton",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Primary Button",
+                  "Position": "3"
+                }
+              }
+            },
+            {
+              "FieldName": "LinkField",
+              "Name": "SecondaryButton",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Secondary Button",
+                  "Position": "4"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "AboutWidget",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Heading",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Heading",
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "FieldName": "MediaField",
+              "Name": "Image",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Image",
+                  "Position": "1"
+                },
+                "MediaFieldSettings": {
+                  "Multiple": false,
+                  "AllowMediaText": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "MenuBoardWidget",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Heading",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Heading",
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              // Which location's menu to render. Resolved by the Menu module.
+              "FieldName": "TextField",
+              "Name": "LocationSlug",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Location Slug",
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "FieldName": "BooleanField",
+              "Name": "GroupByCategory",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Group By Category",
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "FieldName": "BooleanField",
+              "Name": "ShowPrices",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Show Prices",
+                  "Position": "3"
+                }
+              }
+            },
+            {
+              "FieldName": "BooleanField",
+              "Name": "ShowAllergens",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Show Allergens",
+                  "Position": "4"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "FeaturedMenuWidget",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Heading",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Heading",
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Subheading",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Subheading",
+                  "Editor": "TextArea",
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "FieldName": "NumericField",
+              "Name": "ItemCount",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Item Count",
+                  "Position": "2"
+                },
+                "NumericFieldSettings": {
+                  "Required": false,
+                  "Scale": 0,
+                  "Minimum": 1,
+                  "Maximum": 12,
+                  "DefaultValue": "6"
+                }
+              }
+            },
+            {
+              "FieldName": "BooleanField",
+              "Name": "ShowPrices",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Show Prices",
+                  "Position": "3"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "GalleryWidget",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Heading",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Heading",
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "FieldName": "MediaField",
+              "Name": "Images",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Images",
+                  "Position": "1"
+                },
+                "MediaFieldSettings": {
+                  "Multiple": true,
+                  "AllowMediaText": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "OpeningHoursWidget",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Heading",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Heading",
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "LocationSlug",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Location Slug",
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "FieldName": "BooleanField",
+              "Name": "ShowTodayOnly",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Show Today Only",
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Note",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Note",
+                  "Editor": "TextArea",
+                  "Position": "3"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "LocationWidget",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Heading",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Heading",
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "AddressLine1",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Address Line 1",
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "AddressLine2",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Address Line 2",
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "City",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "City",
+                  "Position": "3"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "PostalCode",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Postal Code",
+                  "Position": "4"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Phone",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Phone",
+                  "Position": "5"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Email",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Email",
+                  "Position": "6"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "MapEmbedUrl",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Map Embed Url",
+                  "Position": "7"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ReservationCtaWidget",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Heading",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Heading",
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Subheading",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Subheading",
+                  "Editor": "TextArea",
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "FieldName": "LinkField",
+              "Name": "Button",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Button",
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "FieldName": "NumericField",
+              "Name": "MaxPartySize",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Max Party Size",
+                  "Position": "3"
+                },
+                "NumericFieldSettings": {
+                  "Required": false,
+                  "Scale": 0,
+                  "Minimum": 1,
+                  "Maximum": 50,
+                  "DefaultValue": "8"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "TestimonialWidget",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Quote",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Quote",
+                  "Editor": "TextArea",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {
+                  "Required": true
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "AuthorName",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Author Name",
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "FieldName": "MediaField",
+              "Name": "AuthorPhoto",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Author Photo",
+                  "Position": "2"
+                },
+                "MediaFieldSettings": {
+                  "Multiple": false,
+                  "AllowMediaText": true
+                }
+              }
+            },
+            {
+              "FieldName": "NumericField",
+              "Name": "Rating",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Rating",
+                  "Position": "3"
+                },
+                "NumericFieldSettings": {
+                  "Required": false,
+                  "Scale": 0,
+                  "Minimum": 1,
+                  "Maximum": 5,
+                  "DefaultValue": "5"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "PromotionBannerWidget",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Message",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Message",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {
+                  "Required": true
+                }
+              }
+            },
+            {
+              "FieldName": "LinkField",
+              "Name": "Link",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Link",
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "FieldName": "DateTimeField",
+              "Name": "StartsOn",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Starts On",
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "FieldName": "DateTimeField",
+              "Name": "EndsOn",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Ends On",
+                  "Position": "3"
+                }
+              }
+            },
+            {
+              "FieldName": "BooleanField",
+              "Name": "IsActive",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Is Active",
+                  "Position": "4"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ContactWidget",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Heading",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Heading",
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Phone",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Phone",
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Email",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Email",
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "FieldName": "BooleanField",
+              "Name": "ShowEnquiryForm",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Show Enquiry Form",
+                  "Position": "3"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "content",
+      "data": [
+        {
+          "ContentItemId": "4azr4bmgvxtexiqvrpetowwbsb",
+          "ContentItemVersionId": "4eaeypct104z0mr6f0vb5trtrh",
+          "ContentType": "Menu",
+          "DisplayText": "Main Menu",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Main Menu"
+          },
+          "AliasPart": {
+            "Alias": "main-menu"
+          },
+          "MenuPart": {},
+          "MenuItemsListPart": {
+            "MenuItems": [
+              {
+                "ContentItemId": "4odno12i0szvo5n6r2xhr4ollv",
+                "ContentItemVersionId": null,
+                "ContentType": "LinkMenuItem",
+                "DisplayText": "Home",
+                "Latest": false,
+                "Published": false,
+                "LinkMenuItemPart": {
+                  "Url": "~/",
+                  "Target": null
+                },
+                "LinkMenuItem": {},
+                "MenuItemPermissionPart": {
+                  "PermissionNames": []
+                }
+              },
+              {
+                "ContentItemId": "43sb52cfpc13b2u9xamdx1kmy6",
+                "ContentItemVersionId": null,
+                "ContentType": "LinkMenuItem",
+                "DisplayText": "Menu",
+                "Latest": false,
+                "Published": false,
+                "LinkMenuItemPart": {
+                  "Url": "~/menu",
+                  "Target": null
+                },
+                "LinkMenuItem": {},
+                "MenuItemPermissionPart": {
+                  "PermissionNames": []
+                }
+              },
+              {
+                "ContentItemId": "40odg9097gv70gss2fvg5wtbjl",
+                "ContentItemVersionId": null,
+                "ContentType": "LinkMenuItem",
+                "DisplayText": "About",
+                "Latest": false,
+                "Published": false,
+                "LinkMenuItemPart": {
+                  "Url": "~/about",
+                  "Target": null
+                },
+                "LinkMenuItem": {},
+                "MenuItemPermissionPart": {
+                  "PermissionNames": []
+                }
+              },
+              {
+                "ContentItemId": "4uyh6nxij5yd6lcm4hhvt911ro",
+                "ContentItemVersionId": null,
+                "ContentType": "LinkMenuItem",
+                "DisplayText": "Gallery",
+                "Latest": false,
+                "Published": false,
+                "LinkMenuItemPart": {
+                  "Url": "~/gallery",
+                  "Target": null
+                },
+                "LinkMenuItem": {},
+                "MenuItemPermissionPart": {
+                  "PermissionNames": []
+                }
+              },
+              {
+                "ContentItemId": "4d4f9ubn9w7o0j4su86xdokbxt",
+                "ContentItemVersionId": null,
+                "ContentType": "LinkMenuItem",
+                "DisplayText": "Reservations",
+                "Latest": false,
+                "Published": false,
+                "LinkMenuItemPart": {
+                  "Url": "~/reservations",
+                  "Target": null
+                },
+                "LinkMenuItem": {},
+                "MenuItemPermissionPart": {
+                  "PermissionNames": []
+                }
+              },
+              {
+                "ContentItemId": "4a0hbybq8utj22ug1bcu3h2y6t",
+                "ContentItemVersionId": null,
+                "ContentType": "LinkMenuItem",
+                "DisplayText": "Contact",
+                "Latest": false,
+                "Published": false,
+                "LinkMenuItemPart": {
+                  "Url": "~/contact",
+                  "Target": null
+                },
+                "LinkMenuItem": {},
+                "MenuItemPermissionPart": {
+                  "PermissionNames": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "4cmnizngy1wlg3oqmo31sv0y6c",
+          "ContentItemVersionId": "4wafj9uz67ugfsm3b3tvaw14je",
+          "ContentType": "Menu",
+          "DisplayText": "Footer Menu",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Footer Menu"
+          },
+          "AliasPart": {
+            "Alias": "footer-menu"
+          },
+          "MenuPart": {},
+          "MenuItemsListPart": {
+            "MenuItems": [
+              {
+                "ContentItemId": "4bojzle2ru52yynb5fvm4itoe1",
+                "ContentItemVersionId": null,
+                "ContentType": "LinkMenuItem",
+                "DisplayText": "Menu",
+                "Latest": false,
+                "Published": false,
+                "LinkMenuItemPart": {
+                  "Url": "~/menu",
+                  "Target": null
+                },
+                "LinkMenuItem": {},
+                "MenuItemPermissionPart": {
+                  "PermissionNames": []
+                }
+              },
+              {
+                "ContentItemId": "48ij3227y4rilq3pbbfkuh2vjp",
+                "ContentItemVersionId": null,
+                "ContentType": "LinkMenuItem",
+                "DisplayText": "Reservations",
+                "Latest": false,
+                "Published": false,
+                "LinkMenuItemPart": {
+                  "Url": "~/reservations",
+                  "Target": null
+                },
+                "LinkMenuItem": {},
+                "MenuItemPermissionPart": {
+                  "PermissionNames": []
+                }
+              },
+              {
+                "ContentItemId": "4cpad9hne1xzfscr69ip2eblvw",
+                "ContentItemVersionId": null,
+                "ContentType": "LinkMenuItem",
+                "DisplayText": "Contact",
+                "Latest": false,
+                "Published": false,
+                "LinkMenuItemPart": {
+                  "Url": "~/contact",
+                  "Target": null
+                },
+                "LinkMenuItem": {},
+                "MenuItemPermissionPart": {
+                  "PermissionNames": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          // The static landing page is the homepage. Views/Content-LandingPage.cshtml
+          // renders it; the item exists so the route and the title are real content.
+          "ContentItemId": "4zwugj4q2bfiv7u4vwg167w2su",
+          "ContentItemVersionId": "4h4r8wq83ic8qkbgl2eh3h4img",
+          "ContentType": "LandingPage",
+          "DisplayText": "Saffron Landing page",
+          "Latest": true,
+          "Published": true,
+          "LandingPage": {},
+          "TitlePart": {
+            "Title": "Saffron Landing page"
+          },
+          "AutoroutePart": {
+            "SetHomepage": true,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false,
+            "Path": "saffron-landing-page"
+          }
+        },
+        {
+          // The widget-built version of the same page, kept at /home as the page-builder
+          // reference until the widgets have views of their own.
+          "ContentItemId": "4rhhvgu3yy6w33wgcafibf6wt8",
+          "ContentItemVersionId": "4haivwtbzf43xhg48k4nk719cy",
+          "ContentType": "RestaurantPage",
+          "DisplayText": "Home",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Home"
+          },
+          "AutoroutePart": {
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false,
+            "Path": "home"
+          },
+          "FlowPart": {
+            "Widgets": [
+              {
+                "ContentItemId": "4b70sxot8s5xcimvdoi4g39ezn",
+                "ContentItemVersionId": "4smntxz2sc4b32t6edx9oytwt0",
+                "ContentType": "HeroWidget",
+                "DisplayText": "Hero",
+                "Latest": true,
+                "Published": true,
+                "HeroWidget": {
+                  "Heading": {
+                    "Text": "Your restaurant name"
+                  },
+                  "Subheading": {
+                    "Text": "A short line about the food, the room and why people come back."
+                  },
+                  "BackgroundImage": {
+                    "Paths": [],
+                    "MediaTexts": []
+                  },
+                  "PrimaryButton": {
+                    "Url": "~/reservations",
+                    "Text": "Book a table",
+                    "Target": null
+                  },
+                  "SecondaryButton": {
+                    "Url": "~/menu",
+                    "Text": "View menu",
+                    "Target": null
+                  }
+                },
+                "FlowMetadata": {
+                  "Alignment": 0,
+                  "Size": 100
+                }
+              },
+              {
+                "ContentItemId": "4rtm6zv1ownfrdfdsn0flmlz8t",
+                "ContentItemVersionId": "4ta0vjas92dbswzfyqh07zpcog",
+                "ContentType": "AboutWidget",
+                "DisplayText": "About",
+                "Latest": true,
+                "Published": true,
+                "AboutWidget": {
+                  "Heading": {
+                    "Text": "Our story"
+                  },
+                  "Image": {
+                    "Paths": [],
+                    "MediaTexts": []
+                  }
+                },
+                "HtmlBodyPart": {
+                  "Html": "<p>Tell guests who cooks here, where the produce comes from, and what the room feels like on a full evening.</p>"
+                },
+                "FlowMetadata": {
+                  "Alignment": 0,
+                  "Size": 100
+                }
+              },
+              {
+                "ContentItemId": "4vrabmqymw6ayhmqpc2uosh8y5",
+                "ContentItemVersionId": "43cdclwr4hux2th6sc1tap61vp",
+                "ContentType": "FeaturedMenuWidget",
+                "DisplayText": "Featured Menu",
+                "Latest": true,
+                "Published": true,
+                "FeaturedMenuWidget": {
+                  "Heading": {
+                    "Text": "Tonight's favourites"
+                  },
+                  "Subheading": {
+                    "Text": "A handful of dishes the kitchen is proud of."
+                  },
+                  "ItemCount": {
+                    "Value": 6
+                  },
+                  "ShowPrices": {
+                    "Value": true
+                  }
+                },
+                "FlowMetadata": {
+                  "Alignment": 0,
+                  "Size": 100
+                }
+              },
+              {
+                "ContentItemId": "4mcko5gdc52p5o2fgmkv3117wl",
+                "ContentItemVersionId": "4xt9dow8xdtayajs1b29f2map8",
+                "ContentType": "GalleryWidget",
+                "DisplayText": "Gallery",
+                "Latest": true,
+                "Published": true,
+                "GalleryWidget": {
+                  "Heading": {
+                    "Text": "The room"
+                  },
+                  "Images": {
+                    "Paths": [],
+                    "MediaTexts": []
+                  }
+                },
+                "FlowMetadata": {
+                  "Alignment": 0,
+                  "Size": 100
+                }
+              },
+              {
+                "ContentItemId": "4l3um70q1tykwqp69hsuvzh50z",
+                "ContentItemVersionId": "4igdpe6izdhci65zj16r90neu7",
+                "ContentType": "TestimonialWidget",
+                "DisplayText": "Testimonial",
+                "Latest": true,
+                "Published": true,
+                "TestimonialWidget": {
+                  "Quote": {
+                    "Text": "Replace this with a real review once you have one worth quoting."
+                  },
+                  "AuthorName": {
+                    "Text": "A regular guest"
+                  },
+                  "AuthorPhoto": {
+                    "Paths": [],
+                    "MediaTexts": []
+                  },
+                  "Rating": {
+                    "Value": 5
+                  }
+                },
+                "FlowMetadata": {
+                  "Alignment": 0,
+                  "Size": 100
+                }
+              },
+              {
+                "ContentItemId": "4yjmxvtiutvn8ar3cu2q6mf71s",
+                "ContentItemVersionId": "4tlwf4wwssmdoksdlb95jzzgkh",
+                "ContentType": "ReservationCtaWidget",
+                "DisplayText": "Reservation CTA",
+                "Latest": true,
+                "Published": true,
+                "ReservationCtaWidget": {
+                  "Heading": {
+                    "Text": "Book a table"
+                  },
+                  "Subheading": {
+                    "Text": "Reserve online in under a minute."
+                  },
+                  "Button": {
+                    "Url": "~/reservations",
+                    "Text": "Check availability",
+                    "Target": null
+                  },
+                  "MaxPartySize": {
+                    "Value": 8
+                  }
+                },
+                "FlowMetadata": {
+                  "Alignment": 0,
+                  "Size": 100
+                }
+              },
+              {
+                "ContentItemId": "4u36ozdo15h59k676db147v7s6",
+                "ContentItemVersionId": "4t10jhwbwcygk3u1c5nvaovx3c",
+                "ContentType": "OpeningHoursWidget",
+                "DisplayText": "Opening Hours",
+                "Latest": true,
+                "Published": true,
+                "OpeningHoursWidget": {
+                  "Heading": {
+                    "Text": "Opening hours"
+                  },
+                  "LocationSlug": {
+                    "Text": "main"
+                  },
+                  "ShowTodayOnly": {
+                    "Value": false
+                  },
+                  "Note": {
+                    "Text": "Kitchen closes 30 minutes before the room."
+                  }
+                },
+                "FlowMetadata": {
+                  "Alignment": 0,
+                  "Size": 50
+                }
+              },
+              {
+                "ContentItemId": "44n68seautryepo35j9kkdhu2i",
+                "ContentItemVersionId": "4v3ttigcf7qi0ibvefkalwm58t",
+                "ContentType": "LocationWidget",
+                "DisplayText": "Location",
+                "Latest": true,
+                "Published": true,
+                "LocationWidget": {
+                  "Heading": {
+                    "Text": "Find us"
+                  },
+                  "AddressLine1": {
+                    "Text": "Street address"
+                  },
+                  "AddressLine2": {
+                    "Text": ""
+                  },
+                  "City": {
+                    "Text": "City"
+                  },
+                  "PostalCode": {
+                    "Text": "000000"
+                  },
+                  "Phone": {
+                    "Text": "+00 00000 00000"
+                  },
+                  "Email": {
+                    "Text": "hello@example.com"
+                  },
+                  "MapEmbedUrl": {
+                    "Text": ""
+                  }
+                },
+                "FlowMetadata": {
+                  "Alignment": 0,
+                  "Size": 50
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "4o1bqbmli6768chosmjaexszzj",
+          "ContentItemVersionId": "4dsd2x2d9zxv13hr9p3c2o361z",
+          "ContentType": "RestaurantPage",
+          "DisplayText": "Menu",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Menu"
+          },
+          "AutoroutePart": {
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false,
+            "Path": "menu"
+          },
+          "FlowPart": {
+            "Widgets": [
+              {
+                "ContentItemId": "4vyrl4twvzc353ecl27hp0q968",
+                "ContentItemVersionId": "4g0hmte0boeve2eplx6ez7k3yz",
+                "ContentType": "MenuBoardWidget",
+                "DisplayText": "Menu Board",
+                "Latest": true,
+                "Published": true,
+                "MenuBoardWidget": {
+                  "Heading": {
+                    "Text": "Our menu"
+                  },
+                  "LocationSlug": {
+                    "Text": "main"
+                  },
+                  "GroupByCategory": {
+                    "Value": true
+                  },
+                  "ShowPrices": {
+                    "Value": true
+                  },
+                  "ShowAllergens": {
+                    "Value": true
+                  }
+                },
+                "FlowMetadata": {
+                  "Alignment": 0,
+                  "Size": 100
+                }
+              },
+              {
+                "ContentItemId": "4sdzzte5331wm9zz5fmcsng3pu",
+                "ContentItemVersionId": "4w3ml89nf7w11r0xqerlbpilub",
+                "ContentType": "ReservationCtaWidget",
+                "DisplayText": "Reservation CTA",
+                "Latest": true,
+                "Published": true,
+                "ReservationCtaWidget": {
+                  "Heading": {
+                    "Text": "Hungry?"
+                  },
+                  "Subheading": {
+                    "Text": "Book a table and we will hold it for you."
+                  },
+                  "Button": {
+                    "Url": "~/reservations",
+                    "Text": "Book a table",
+                    "Target": null
+                  },
+                  "MaxPartySize": {
+                    "Value": 8
+                  }
+                },
+                "FlowMetadata": {
+                  "Alignment": 0,
+                  "Size": 100
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "4do5le8bhrlje2h5ks6zgrid0o",
+          "ContentItemVersionId": "4l7giclmjx0zdu3gywn6o0cu09",
+          "ContentType": "RestaurantPage",
+          "DisplayText": "About",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "About"
+          },
+          "AutoroutePart": {
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false,
+            "Path": "about"
+          },
+          "FlowPart": {
+            "Widgets": [
+              {
+                "ContentItemId": "42k3zxm13hij4wsoa3k23j0iuq",
+                "ContentItemVersionId": "4k98amhny7ocgfx0tvuc3vu2zs",
+                "ContentType": "AboutWidget",
+                "DisplayText": "About",
+                "Latest": true,
+                "Published": true,
+                "AboutWidget": {
+                  "Heading": {
+                    "Text": "About us"
+                  },
+                  "Image": {
+                    "Paths": [],
+                    "MediaTexts": []
+                  }
+                },
+                "HtmlBodyPart": {
+                  "Html": "<p>The longer version of the story: the people, the kitchen, the suppliers.</p>"
+                },
+                "FlowMetadata": {
+                  "Alignment": 0,
+                  "Size": 100
+                }
+              },
+              {
+                "ContentItemId": "4lc9lyeldbv0xdndhf3462sdwn",
+                "ContentItemVersionId": "42zvdq0nb2dalfob9md7etx1ca",
+                "ContentType": "OpeningHoursWidget",
+                "DisplayText": "Opening Hours",
+                "Latest": true,
+                "Published": true,
+                "OpeningHoursWidget": {
+                  "Heading": {
+                    "Text": "When we are open"
+                  },
+                  "LocationSlug": {
+                    "Text": "main"
+                  },
+                  "ShowTodayOnly": {
+                    "Value": false
+                  },
+                  "Note": {
+                    "Text": ""
+                  }
+                },
+                "FlowMetadata": {
+                  "Alignment": 0,
+                  "Size": 100
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "48oa6d09gg80vbozl590x0yn4p",
+          "ContentItemVersionId": "4cvumg8xkrbjnq6nrlksnmtr6z",
+          "ContentType": "RestaurantPage",
+          "DisplayText": "Gallery",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Gallery"
+          },
+          "AutoroutePart": {
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false,
+            "Path": "gallery"
+          },
+          "FlowPart": {
+            "Widgets": [
+              {
+                "ContentItemId": "4s2r38qqt8ue9ihvyg4aga3zi6",
+                "ContentItemVersionId": "41whf99ocun01o8edfebvdkkoq",
+                "ContentType": "GalleryWidget",
+                "DisplayText": "Gallery",
+                "Latest": true,
+                "Published": true,
+                "GalleryWidget": {
+                  "Heading": {
+                    "Text": "Gallery"
+                  },
+                  "Images": {
+                    "Paths": [],
+                    "MediaTexts": []
+                  }
+                },
+                "FlowMetadata": {
+                  "Alignment": 0,
+                  "Size": 100
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "4uecn1hvrr9918xe0a5n6sqosm",
+          "ContentItemVersionId": "4tvvcts48qlt68451fl99xfx14",
+          "ContentType": "RestaurantPage",
+          "DisplayText": "Reservations",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Reservations"
+          },
+          "AutoroutePart": {
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false,
+            "Path": "reservations"
+          },
+          "FlowPart": {
+            "Widgets": [
+              {
+                "ContentItemId": "47f7q9b6joiiunz0yspuaktvvf",
+                "ContentItemVersionId": "4j7xgk4ao5gbkhsnr66d8uln0w",
+                "ContentType": "ReservationCtaWidget",
+                "DisplayText": "Reservation CTA",
+                "Latest": true,
+                "Published": true,
+                "ReservationCtaWidget": {
+                  "Heading": {
+                    "Text": "Reserve a table"
+                  },
+                  "Subheading": {
+                    "Text": "Pick a date, a time and a party size. The booking form is rendered by the Reservation module."
+                  },
+                  "Button": {
+                    "Url": "~/reservations",
+                    "Text": "Check availability",
+                    "Target": null
+                  },
+                  "MaxPartySize": {
+                    "Value": 8
+                  }
+                },
+                "FlowMetadata": {
+                  "Alignment": 0,
+                  "Size": 100
+                }
+              },
+              {
+                "ContentItemId": "42oggz0rxgdwkreoslialv2psx",
+                "ContentItemVersionId": "4gqtxdkzpidgzkp7md77gdup73",
+                "ContentType": "OpeningHoursWidget",
+                "DisplayText": "Opening Hours",
+                "Latest": true,
+                "Published": true,
+                "OpeningHoursWidget": {
+                  "Heading": {
+                    "Text": "Service times"
+                  },
+                  "LocationSlug": {
+                    "Text": "main"
+                  },
+                  "ShowTodayOnly": {
+                    "Value": false
+                  },
+                  "Note": {
+                    "Text": "Last seating is one hour before closing."
+                  }
+                },
+                "FlowMetadata": {
+                  "Alignment": 0,
+                  "Size": 100
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "43x5pyapvxqdidt3uykj79ci7v",
+          "ContentItemVersionId": "4rfeem0a91wr03nxuvsq8j6b4q",
+          "ContentType": "RestaurantPage",
+          "DisplayText": "Contact",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Contact"
+          },
+          "AutoroutePart": {
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false,
+            "Path": "contact"
+          },
+          "FlowPart": {
+            "Widgets": [
+              {
+                "ContentItemId": "4m94qehctkvp7za6kilhq9skw2",
+                "ContentItemVersionId": "42hsseiinwegpt6ju7jru7sgfm",
+                "ContentType": "ContactWidget",
+                "DisplayText": "Contact",
+                "Latest": true,
+                "Published": true,
+                "ContactWidget": {
+                  "Heading": {
+                    "Text": "Get in touch"
+                  },
+                  "Phone": {
+                    "Text": "+00 00000 00000"
+                  },
+                  "Email": {
+                    "Text": "hello@example.com"
+                  },
+                  "ShowEnquiryForm": {
+                    "Value": true
+                  }
+                },
+                "FlowMetadata": {
+                  "Alignment": 0,
+                  "Size": 50
+                }
+              },
+              {
+                "ContentItemId": "4xpl4dynjh9718tzxohy20etcm",
+                "ContentItemVersionId": "4p49xdojdowhk65zqd6cl0v4ez",
+                "ContentType": "LocationWidget",
+                "DisplayText": "Location",
+                "Latest": true,
+                "Published": true,
+                "LocationWidget": {
+                  "Heading": {
+                    "Text": "Where we are"
+                  },
+                  "AddressLine1": {
+                    "Text": "Street address"
+                  },
+                  "AddressLine2": {
+                    "Text": ""
+                  },
+                  "City": {
+                    "Text": "City"
+                  },
+                  "PostalCode": {
+                    "Text": "000000"
+                  },
+                  "Phone": {
+                    "Text": "+00 00000 00000"
+                  },
+                  "Email": {
+                    "Text": "hello@example.com"
+                  },
+                  "MapEmbedUrl": {
+                    "Text": ""
+                  }
+                },
+                "FlowMetadata": {
+                  "Alignment": 0,
+                  "Size": 50
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

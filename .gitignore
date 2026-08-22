@@ -24,3 +24,7 @@ src/RasaServe.Core/RasaServe.User/obj/
 src/RasaServe.Core/RasaServe.User/bin/
 src/RasaServe/RasaServe.Resources/obj/
 src/RasaServe/RasaServe.Resources/bin/
+src/RasaServe.Core/Restaurant.ThemeProvisioning/obj/
+src/RasaServe.Modules/Restaurant.ThemeProvisioning/obj/
+src/RasaServe.Theme/RasaServe.Theme.Restaurant.Saffron/obj/
+src/RasaServe.Theme/RasaServe.Theme.Restaurant.Saffron/bin/

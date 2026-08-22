@@ -1,0 +1,321 @@
+@{
+    Title.AddSegment(new HtmlString("Lunch, served until four"), "5");
+
+    // Everything on this page is static sample content. When the Menu, Location and
+    // Reservation modules land these arrays become module data — the markup does not change.
+    var courses = new[]
+    {
+        new
+        {
+            Name = "To begin",
+            Note = "Small plates, meant for the middle of the table",
+            Dishes = new[]
+            {
+                new { Name = "Kachori chaat", Desc = "Crushed pastry, whipped yoghurt, tamarind, pomegranate", Price = "₹280", Tag = "V" },
+                new { Name = "Malai broccoli", Desc = "Charcoal-grilled, cashew cream, black pepper", Price = "₹340", Tag = "V" },
+                new { Name = "Ghee roast prawns", Desc = "Byadgi chilli, curry leaf, lime", Price = "₹520", Tag = "" },
+            },
+        },
+        new
+        {
+            Name = "From the fire",
+            Note = "Cooked over charcoal in the open kitchen",
+            Dishes = new[]
+            {
+                new { Name = "Kashmiri lamb chops", Desc = "Twelve-hour marinade, saffron, burnt onion", Price = "₹720", Tag = "" },
+                new { Name = "Tandoori pomfret", Desc = "Whole fish, ajwain, green chutney", Price = "₹680", Tag = "" },
+                new { Name = "Paneer tikka", Desc = "House paneer, smoked tomato, kasundi", Price = "₹420", Tag = "V" },
+            },
+        },
+        new
+        {
+            Name = "Bowls & breads",
+            Note = "Served with rice or a basket of breads",
+            Dishes = new[]
+            {
+                new { Name = "Dal Saffron", Desc = "Black lentils, twenty-four hours on the stove", Price = "₹380", Tag = "V" },
+                new { Name = "Goan fish curry", Desc = "Coconut, kokum, red rice", Price = "₹560", Tag = "" },
+                new { Name = "Laccha paratha", Desc = "Layered, ghee-brushed, straight from the tandoor", Price = "₹120", Tag = "V" },
+            },
+        },
+    };
+
+    var hours = new[]
+    {
+        new { Day = 1, Label = "Monday", Time = "Closed" },
+        new { Day = 2, Label = "Tuesday", Time = "12:00 – 15:00, 19:00 – 23:00" },
+        new { Day = 3, Label = "Wednesday", Time = "12:00 – 15:00, 19:00 – 23:00" },
+        new { Day = 4, Label = "Thursday", Time = "12:00 – 15:00, 19:00 – 23:00" },
+        new { Day = 5, Label = "Friday", Time = "12:00 – 16:00, 19:00 – 23:30" },
+        new { Day = 6, Label = "Saturday", Time = "12:00 – 16:00, 19:00 – 23:30" },
+        new { Day = 0, Label = "Sunday", Time = "12:00 – 16:00" },
+    };
+
+    var partySizes = new[] { "1 guest", "2 guests", "3 guests", "4 guests", "5 guests", "6 guests", "7 guests", "8 guests" };
+    var slots = new[] { "12:30", "13:00", "13:30", "19:00", "19:30", "20:00", "20:30", "21:00" };
+
+    // Line-art motifs, drawn rather than photographed so the theme ships image-free.
+    var motifs = new[]
+    {
+        "M4 5v6a4 4 0 0 0 8 0V5M8 11v8M17 5c-1.5 2-2 4-2 6h4c0-2-.5-4-2-6zM17 11v8",
+        "M3 12h18M5 12a7 7 0 0 1 14 0M7 16h10",
+        "M12 3v4M8 7h8l-1.5 12h-5L8 7z",
+        "M4 18h16M6 18V9l6-4 6 4v9M10 18v-5h4v5",
+        "M12 4a5 5 0 0 0-5 5c0 3 5 11 5 11s5-8 5-11a5 5 0 0 0-5-5z",
+        "M5 20V8l7-4 7 4v12M9 20v-6h6v6",
+    };
+}
+
+<section class="sf-hero">
+    <div class="sf-shell sf-hero__grid">
+
+        <div data-sf-reveal>
+            <span class="sf-kicker">Modern Indian</span>
+
+            <h1>Lunch, served until four</h1>
+
+            <p class="sf-hero__lede">
+                A small dining room off the main road, an open charcoal kitchen, and a menu that changes
+                with what the market has. Walk in for a plate, or book the table by the window.
+            </p>
+
+            <div class="sf-hero__actions">
+                <a class="sf-btn sf-btn--solid" href="#book">Book a table</a>
+                <a class="sf-btn sf-btn--ghost" href="#menu">See the menu</a>
+            </div>
+
+            <div class="sf-hero__meta">
+                <div>
+                    <strong>Open today</strong>
+                    12:00 – 15:00, 19:00 – 23:00
+                </div>
+                <div>
+                    <strong>Find us</strong>
+                    14 Market Street, Bhopal
+                </div>
+                <div>
+                    <strong>Call</strong>
+                    +91 00000 00000
+                </div>
+            </div>
+        </div>
+
+        <div class="sf-plate" role="img" aria-label="Illustration of a plate and cutlery" data-sf-reveal>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="@motifs[0]" />
+            </svg>
+        </div>
+
+    </div>
+</section>
+
+<section class="sf-section sf-section--tint" id="menu">
+    <div class="sf-shell">
+
+        <div class="sf-section__head" data-sf-reveal>
+            <span class="sf-kicker">The menu</span>
+            <h2>Cooked to order, priced plainly</h2>
+            <p>
+                A short menu, rewritten each season. Anything marked <span class="sf-tag">V</span> is
+                vegetarian; the kitchen will happily talk you through allergens.
+            </p>
+        </div>
+
+        <div class="sf-menu__grid">
+            @foreach (var course in courses)
+            {
+                <article class="sf-menu__card" data-sf-reveal>
+                    <h3>@course.Name</h3>
+                    <p class="sf-menu__note">@course.Note</p>
+
+                    <div style="margin-top:1.25rem">
+                        @foreach (var dish in course.Dishes)
+                        {
+                            <div class="sf-dish">
+                                <span class="sf-dish__name">
+                                    @dish.Name
+                                    @if (!string.IsNullOrEmpty(dish.Tag))
+                                    {
+                                        <span class="sf-tag">@dish.Tag</span>
+                                    }
+                                </span>
+                                <span class="sf-dish__price">@dish.Price</span>
+                                <span class="sf-dish__desc">@dish.Desc</span>
+                            </div>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+
+        <div class="sf-menu__foot" data-sf-reveal>
+            <p style="color:var(--sf-ink-2)">
+                Set lunch, two courses &mdash; ₹650, Tuesday to Friday until 15:00.
+            </p>
+            <a class="sf-btn sf-btn--ghost" href="#book">Book a table</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="sf-section" id="story">
+    <div class="sf-shell sf-story">
+
+        <div class="sf-story__panel" role="img" aria-label="Photograph of the dining room" data-sf-reveal></div>
+
+        <div data-sf-reveal>
+            <span class="sf-kicker">Our story</span>
+            <h2>One room, one fire, one menu</h2>
+
+            <p>
+                We opened with sixteen covers and a single charcoal grill, and we have not been in a hurry
+                to change either. The cooking is the food we grew up eating, given the room and the time it
+                deserves.
+            </p>
+            <p>
+                Vegetables come from the Tuesday market, fish from the coast twice a week, and the dal has
+                been on the same stove since the day we opened.
+            </p>
+
+            <blockquote class="sf-quote">
+                &ldquo;The best lamb chops in the city, and they know it without saying so.&rdquo;
+                <span>A regular, since the first week</span>
+            </blockquote>
+        </div>
+
+    </div>
+</section>
+
+<section class="sf-section sf-section--tint" id="gallery">
+    <div class="sf-shell">
+
+        <div class="sf-section__head" data-sf-reveal>
+            <span class="sf-kicker">Gallery</span>
+            <h2>The room, the fire, the plates</h2>
+        </div>
+
+        <div class="sf-gallery" data-sf-reveal>
+            @for (var i = 0; i < motifs.Length; i++)
+            {
+                var wide = i == 1 || i == 4;
+
+                <div class="sf-gallery__tile @(wide ? "sf-gallery__tile--wide" : string.Empty)" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="@motifs[i]" />
+                    </svg>
+                </div>
+            }
+        </div>
+
+    </div>
+</section>
+
+<section class="sf-section" id="book">
+    <div class="sf-shell">
+        <div class="sf-book" data-sf-reveal>
+
+            <div>
+                <span class="sf-kicker" style="color:var(--sf-accent-soft)">Reservations</span>
+                <h2>Book a table</h2>
+                <p>
+                    Tables are held for fifteen minutes. For parties over eight, or to take the whole room,
+                    call us and we will sort it out properly.
+                </p>
+                <p style="margin-top:1.5rem">
+                    <a class="sf-btn sf-btn--ghost" style="border-color:rgba(255,255,255,.35);color:var(--sf-bg)" href="tel:+910000000000">
+                        +91 00000 00000
+                    </a>
+                </p>
+            </div>
+
+            <form class="sf-book__form" method="get" action="#book">
+
+                <div class="sf-field">
+                    <label for="sf-party">Party size</label>
+                    <select id="sf-party" name="party">
+                        @foreach (var size in partySizes)
+                        {
+                            <option value="@size">@size</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="sf-field sf-field--split">
+                    <div class="sf-field">
+                        <label for="sf-date">Date</label>
+                        <input id="sf-date" name="date" type="date" />
+                    </div>
+                    <div class="sf-field">
+                        <label for="sf-time">Time</label>
+                        <select id="sf-time" name="time">
+                            @foreach (var slot in slots)
+                            {
+                                <option value="@slot">@slot</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <button class="sf-btn sf-btn--solid sf-btn--block" type="submit">Check availability</button>
+
+                <p class="sf-book__hint">
+                    Sample form &mdash; wired to the Reservation module once it lands.
+                </p>
+
+            </form>
+
+        </div>
+    </div>
+</section>
+
+<section class="sf-section sf-section--tint" id="visit">
+    <div class="sf-shell">
+
+        <div class="sf-section__head" data-sf-reveal>
+            <span class="sf-kicker">Find us</span>
+            <h2>Opening hours &amp; directions</h2>
+        </div>
+
+        <div class="sf-visit">
+
+            <div data-sf-reveal>
+                <table class="sf-hours">
+                    <caption class="sf-menu__note" style="caption-side:bottom;text-align:left;padding-top:.75rem">
+                        The kitchen closes thirty minutes before the room.
+                    </caption>
+                    <tbody>
+                        @foreach (var row in hours)
+                        {
+                            <tr data-sf-day="@row.Day">
+                                <th scope="row">@row.Label</th>
+                                <td>@row.Time</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div data-sf-reveal>
+                <address class="sf-address">
+                    <div>
+                        <strong>Saffron</strong><br />
+                        14 Market Street<br />
+                        Bhopal, Madhya Pradesh 462001
+                    </div>
+                    <div>
+                        <strong>Call</strong><br />
+                        <a href="tel:+910000000000">+91 00000 00000</a>
+                    </div>
+                    <div>
+                        <strong>Email</strong><br />
+                        <a href="mailto:hello@@example.com">hello@@example.com</a>
+                    </div>
+                </address>
+
+                <div class="sf-map" aria-hidden="true">Map goes here</div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
