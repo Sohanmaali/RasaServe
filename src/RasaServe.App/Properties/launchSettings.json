@@ -9,7 +9,7 @@
       "dotnetRunMessages": true,
       "applicationUrl": "http://localhost:5023"
     },
-    "https": {
+    "RasaServe.App": {
       "commandName": "Project",
       "launchBrowser": true,
       "environmentVariables": {

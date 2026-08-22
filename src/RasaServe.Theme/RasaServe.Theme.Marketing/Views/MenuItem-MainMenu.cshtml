@@ -1,0 +1,22 @@
+@{
+    var hasItems = (bool)Model.HasItems;
+}
+
+@if (!hasItems)
+{
+    @await DisplayAsAsync(Model, "MenuItemLink")
+}
+else
+{
+    <div class="rs-navitem" data-rs-navitem>
+        @await DisplayAsAsync(Model, "MenuItemLink")
+        <svg class="rs-navitem__caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+
+        <div class="rs-subnav">
+            @foreach (var item in Model.Items)
+            {
+                @await DisplayAsync(item)
+            }
+        </div>
+    </div>
+}

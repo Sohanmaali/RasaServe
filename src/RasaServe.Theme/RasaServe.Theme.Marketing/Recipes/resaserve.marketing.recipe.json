@@ -6,20 +6,16 @@
   "website": "https://orchardcore.net",
   "version": "1.0.0",
   "issetuprecipe": true,
-  "categories": [ "default" ],
-  "tags": [ "RasaServe" ],
-
-  // The variables are evaluated the first time they are accessed, and reused across steps
-  "variables": {
-    "landingContentItemId": "[js:uuid()]"
-    // "now": "[js: new Date().toISOString()]"
-  },
-
+  "categories": [
+    "default"
+  ],
+  "tags": [
+    "RasaServe"
+  ],
   "steps": [
     {
       "name": "feature",
       "enable": [
-        // SaaS
         "OrchardCore.HomeRoute",
         "OrchardCore.Admin",
         "OrchardCore.Diagnostics",
@@ -33,8 +29,6 @@
         "OrchardCore.Settings",
         "OrchardCore.Themes",
         "OrchardCore.Users",
-
-        // Content Management
         "OrchardCore.Alias",
         "OrchardCore.Autoroute",
         "OrchardCore.Html",
@@ -58,8 +52,6 @@
         "OrchardCore.Title",
         "OrchardCore.Templates",
         "OrchardCore.Widgets",
-
-        // Themes
         "RasaServe.Theme.Marketing",
         "RasaServe.Admin.Theme",
         "SafeMode"
@@ -92,6 +84,1382 @@
           "Name": "Contributor",
           "Description": "Grants users the ability to contribute content.",
           "Permissions": []
+        }
+      ]
+    },
+    {
+      "name": "ContentDefinition",
+      "ContentTypes": [
+        {
+          "Name": "Menu",
+          "DisplayName": "Menu",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": false,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": false
+            },
+            "FullTextAspectSettings": {
+              "IncludeFullTextTemplate": false,
+              "IncludeBodyAspect": true,
+              "IncludeDisplayText": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AliasPart",
+              "Name": "AliasPart",
+              "Settings": {
+                "AliasPartSettings": {
+                  "Pattern": "{{ ContentItem | display_text | slugify }}"
+                },
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "PartName": "MenuPart",
+              "Name": "MenuPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "PartName": "MenuItemsListPart",
+              "Name": "MenuItemsListPart",
+              "Settings": {}
+            }
+          ]
+        },
+        {
+          "Name": "LinkMenuItem",
+          "DisplayName": "Link Menu Item",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Stereotype": "MenuItem"
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "LinkMenuItemPart",
+              "Name": "LinkMenuItemPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "LinkMenuItem",
+              "Name": "LinkMenuItem",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "PartName": "MenuItemPermissionPart",
+              "Name": "MenuItemPermissionPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ContentMenuItem",
+          "DisplayName": "Content Menu Item",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Stereotype": "MenuItem"
+            },
+            "FullTextAspectSettings": {}
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "ContentMenuItemPart",
+              "Name": "ContentMenuItemPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "ContentMenuItem",
+              "Name": "ContentMenuItem",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "HtmlMenuItem",
+          "DisplayName": "Html Menu Item",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Stereotype": "MenuItem"
+            },
+            "FullTextAspectSettings": {}
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "HtmlMenuItemPart",
+              "Name": "HtmlMenuItemPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "HtmlMenuItem",
+              "Name": "HtmlMenuItem",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "PartName": "MenuItemPermissionPart",
+              "Name": "MenuItemPermissionPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "LandingPage",
+          "DisplayName": "LandingPage",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true,
+              "ThumbnailPath": "~/OrchardCore.ContentTypes/placeholder.png"
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "LandingPage",
+              "Name": "LandingPage",
+              "Settings": {}
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "DisplayName": "Autoroute",
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": false,
+                  "Pattern": "{{ ContentItem.DisplayText | slugify }}",
+                  "ShowHomepageOption": true,
+                  "AllowUpdatePath": false,
+                  "AllowDisabled": false,
+                  "AllowRouteContainedItems": false,
+                  "ManageContainedItemRoutes": false,
+                  "AllowAbsolutePath": false
+                }
+              }
+            },
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ThemesPage",
+          "DisplayName": "Themes Page",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true,
+              "ThumbnailPath": "~/OrchardCore.ContentTypes/placeholder.png"
+            },
+            "FullTextAspectSettings": {
+              "IncludeFullTextTemplate": false,
+              "IncludeBodyAspect": true,
+              "IncludeDisplayText": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "ThemesPage",
+              "Name": "ThemesPage",
+              "Settings": {}
+            },
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "DisplayName": "Autoroute",
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ ContentItem.DisplayText | slugify }}",
+                  "ShowHomepageOption": false,
+                  "AllowUpdatePath": false,
+                  "AllowDisabled": false,
+                  "AllowRouteContainedItems": false,
+                  "ManageContainedItemRoutes": false,
+                  "AllowAbsolutePath": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Theme",
+          "DisplayName": "Theme",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true,
+              "ThumbnailPath": "~/OrchardCore.ContentTypes/placeholder.png"
+            },
+            "FullTextAspectSettings": {
+              "IncludeFullTextTemplate": false,
+              "IncludeBodyAspect": true,
+              "IncludeDisplayText": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "Theme",
+              "Name": "Theme",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "DisplayName": "Title",
+                  "Position": "0"
+                },
+                "TitlePartSettings": {
+                  "Options": 2,
+                  "Pattern": "{{ ContentItem.Content.Theme.Title.Text }}",
+                  "RenderTitle": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ThemeCategory",
+          "DisplayName": "Theme Category",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true,
+              "ThumbnailPath": "~/OrchardCore.ContentTypes/placeholder.png"
+            },
+            "FullTextAspectSettings": {
+              "IncludeFullTextTemplate": false,
+              "IncludeBodyAspect": true,
+              "IncludeDisplayText": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "ThemeCategory",
+              "Name": "ThemeCategory",
+              "Settings": {}
+            },
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "ContentParts": [
+        {
+          "Name": "LiquidPart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Reusable": false,
+              "Description": "Provides a Liquid formatted body for your content item."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "CommonPart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Reusable": false,
+              "Description": "Provides an editor for the common properties of a content item."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "HtmlBodyPart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Reusable": false,
+              "Description": "Provides an HTML Body for your content item."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "TitlePart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Reusable": false,
+              "Description": "Provides a Title for your content item.",
+              "DefaultPosition": "0"
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "AliasPart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Reusable": false,
+              "Description": "Provides a way to define custom aliases for content items."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "AutoroutePart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Reusable": false,
+              "Description": "Provides a custom url for your content item."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "PreviewPart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Reusable": false,
+              "Description": "Provides a way to define the url that is used to render your content item for preview. You only need to use this for the content preview feature when running the frontend decoupled from the admin."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "WidgetsListPart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Reusable": false,
+              "Description": "Provides a way to add widgets to Layout zones for your content item."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "FlowPart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Reusable": false,
+              "Description": "Provides a customizable body for your content item where you can build a content structure with widgets."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "BagPart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Reusable": true,
+              "Description": "Provides a collection behavior for your content item where you can place other content items."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "ListPart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Reusable": false,
+              "Description": "Add a list behavior."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "MarkdownBodyPart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Reusable": false,
+              "Description": "Provides a Markdown formatted body for your content item."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "MenuPart",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "MenuItemPart",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "LinkMenuItemPart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Description": "Provides a menu link behavior for your content item."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "ContentMenuItemPart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "DisplayName": "Content Menu Item",
+              "Description": "Provides a menu link behavior with the Content Picker for your content item."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "ContentPickerField",
+              "Name": "SelectedContentItem",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Selected Content Item",
+                  "Position": "0"
+                },
+                "ContentPickerFieldSettings": {
+                  "Required": true,
+                  "DisplayAllContentTypes": true,
+                  "DisplayedContentTypes": []
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "HtmlMenuItemPart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "DisplayName": "Html Menu Item",
+              "Description": "Provides a menu link behavior with a field to display html for the link text."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "MenuItemPermissionPart",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": true,
+              "Description": "Provides a permission for the menu item."
+            }
+          },
+          "ContentPartFieldDefinitionRecords": []
+        },
+        {
+          "Name": "Theme",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Title",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Title",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {
+                  "Type": 0,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "ContentPickerField",
+              "Name": "ThemeCategorie",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Theme Categorie",
+                  "Position": "1"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": false,
+                  "DisplayAllContentTypes": false,
+                  "DisplayedContentTypes": [
+                    "ThemeCategory"
+                  ],
+                  "DisplayedStereotypes": [],
+                  "TitlePattern": "{{ Model.ContentItem | display_text }}",
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "MediaField",
+              "Name": "ThemesImage",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Themes Image",
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Tagline",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Tagline",
+                  "Position": "3"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Tag",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Tag",
+                  "Position": "4"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Slug",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Slug",
+                  "Position": "5"
+                }
+              }
+            },
+            {
+              "FieldName": "BooleanField",
+              "Name": "IsFeatured",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "IsFeatured",
+                  "Position": "15"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ThemesPage",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "ContentPickerField",
+              "Name": "Themes",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Themes",
+                  "Position": "0"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayAllContentTypes": false,
+                  "DisplayedContentTypes": [
+                    "Theme"
+                  ],
+                  "DisplayedStereotypes": [],
+                  "TitlePattern": "{{ Model.ContentItem | display_text }}",
+                  "Required": false
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "content",
+      "data": [
+        {
+          "ContentItemId": "42qs4ywa5gs75x3347s4z68zxe",
+          "ContentItemVersionId": "4ynv9nsccrcxfswkda47vh37mx",
+          "ContentType": "LandingPage",
+          "DisplayText": "RasaServe Landing page",
+          "Latest": true,
+          "Published": true,
+          "LandingPage": {},
+          "AutoroutePart": {
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false,
+            "Path": "rasaserve-landing-page"
+          },
+          "TitlePart": {
+            "Title": "RasaServe Landing page"
+          }
+        },
+        {
+          "ContentItemId": "4gpv1rsbwr6ptrceqp5as0gnc6",
+          "ContentItemVersionId": "4nd04jmxs12kfywc80b0b87bxc",
+          "ContentType": "Menu",
+          "DisplayText": "Main Menu",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Main Menu"
+          },
+          "AliasPart": {
+            "Alias": "main-menu"
+          },
+          "MenuPart": {},
+          "MenuItemsListPart": {
+            "MenuItems": [
+              {
+                "ContentItemId": "4x5h8gpkrwjakt03s38fzhg6nm",
+                "ContentItemVersionId": null,
+                "ContentType": "LinkMenuItem",
+                "DisplayText": null,
+                "Latest": false,
+                "Published": false,
+                "ModifiedUtc": null,
+                "PublishedUtc": null,
+                "CreatedUtc": null,
+                "Owner": "4t6jnb9m90vpz6m1ygvt0axzmg",
+                "Author": "admin",
+                "LinkMenuItemPart": {
+                  "Url": "~/",
+                  "Target": null
+                },
+                "LinkMenuItem": {},
+                "MenuItemPermissionPart": {
+                  "PermissionNames": []
+                }
+              },
+              {
+                "ContentItemId": "49wtkm4vj07b7zgb0y2avv2b47",
+                "ContentItemVersionId": null,
+                "ContentType": "LinkMenuItem",
+                "DisplayText": "Features",
+                "Latest": false,
+                "Published": false,
+                "ModifiedUtc": null,
+                "PublishedUtc": null,
+                "CreatedUtc": null,
+                "Owner": "4t6jnb9m90vpz6m1ygvt0axzmg",
+                "Author": "admin",
+                "LinkMenuItemPart": {
+                  "Url": "~/features",
+                  "Target": null
+                },
+                "LinkMenuItem": {},
+                "MenuItemPermissionPart": {
+                  "PermissionNames": []
+                }
+              },
+              {
+                "ContentItemId": "4cyz62mkazc4vr0hy20s35kncv",
+                "ContentItemVersionId": null,
+                "ContentType": "LinkMenuItem",
+                "DisplayText": "Themes",
+                "Latest": false,
+                "Published": false,
+                "ModifiedUtc": null,
+                "PublishedUtc": null,
+                "CreatedUtc": null,
+                "Owner": "4t6jnb9m90vpz6m1ygvt0axzmg",
+                "Author": "admin",
+                "LinkMenuItemPart": {
+                  "Url": "~/themes",
+                  "Target": null
+                },
+                "LinkMenuItem": {},
+                "MenuItemPermissionPart": {
+                  "PermissionNames": []
+                }
+              },
+              {
+                "ContentItemId": "4b6wgc5dn024b0wf58c51a9xnx",
+                "ContentItemVersionId": null,
+                "ContentType": "LinkMenuItem",
+                "DisplayText": "Pricing",
+                "Latest": false,
+                "Published": false,
+                "ModifiedUtc": null,
+                "PublishedUtc": null,
+                "CreatedUtc": null,
+                "Owner": "4t6jnb9m90vpz6m1ygvt0axzmg",
+                "Author": "admin",
+                "LinkMenuItemPart": {
+                  "Url": "~/pricing",
+                  "Target": null
+                },
+                "LinkMenuItem": {},
+                "MenuItemPermissionPart": {
+                  "PermissionNames": []
+                }
+              },
+              {
+                "ContentItemId": "4jmf8hmhwyz5y50cv81hfy44cs",
+                "ContentItemVersionId": null,
+                "ContentType": "LinkMenuItem",
+                "DisplayText": "FAQ",
+                "Latest": false,
+                "Published": false,
+                "ModifiedUtc": null,
+                "PublishedUtc": null,
+                "CreatedUtc": null,
+                "Owner": "4t6jnb9m90vpz6m1ygvt0axzmg",
+                "Author": "admin",
+                "LinkMenuItemPart": {
+                  "Url": "~/faq",
+                  "Target": null
+                },
+                "LinkMenuItem": {},
+                "MenuItemPermissionPart": {
+                  "PermissionNames": []
+                }
+              }
+            ]
+          },
+          "@WeldedPartSettings": {
+            "MenuPart": {
+              "Position": "3"
+            },
+            "MenuItemsListPart": {
+              "Position": "4"
+            }
+          }
+        },
+        {
+          "ContentItemId": "4aq4ayvtg5zhf0v21zknenvd4g",
+          "ContentItemVersionId": "4tzwtwmwv6cbgx6ddwfc25yxc7",
+          "ContentType": "Menu",
+          "DisplayText": "Northform Footer",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Northform Footer"
+          },
+          "AliasPart": {
+            "Alias": "northform-footer"
+          },
+          "MenuPart": {},
+          "MenuItemsListPart": {
+            "MenuItems": [
+              {
+                "ContentItemId": "45b1kpejfczn5zcf7x7e69rmnj",
+                "ContentItemVersionId": null,
+                "ContentType": "LinkMenuItem",
+                "DisplayText": "Themes",
+                "Latest": false,
+                "Published": false,
+                "ModifiedUtc": null,
+                "PublishedUtc": null,
+                "CreatedUtc": null,
+                "Owner": "4t6jnb9m90vpz6m1ygvt0axzmg",
+                "Author": "admin",
+                "LinkMenuItemPart": {
+                  "Url": null,
+                  "Target": null
+                },
+                "LinkMenuItem": {},
+                "MenuItemPermissionPart": {
+                  "PermissionNames": []
+                },
+                "MenuItemsListPart": {
+                  "MenuItems": [
+                    {
+                      "ContentItemId": "42p3st8gmy0d06sezrf7s0w6ma",
+                      "ContentItemVersionId": null,
+                      "ContentType": "LinkMenuItem",
+                      "DisplayText": "Food & drink",
+                      "Latest": false,
+                      "Published": false,
+                      "ModifiedUtc": null,
+                      "PublishedUtc": null,
+                      "CreatedUtc": null,
+                      "Owner": "4t6jnb9m90vpz6m1ygvt0axzmg",
+                      "Author": "admin",
+                      "LinkMenuItemPart": {
+                        "Url": null,
+                        "Target": null
+                      },
+                      "LinkMenuItem": {},
+                      "MenuItemPermissionPart": {
+                        "PermissionNames": []
+                      }
+                    },
+                    {
+                      "ContentItemId": "41kjewpx375wcwjnzvs3ean7xs",
+                      "ContentItemVersionId": null,
+                      "ContentType": "LinkMenuItem",
+                      "DisplayText": "Fitness",
+                      "Latest": false,
+                      "Published": false,
+                      "ModifiedUtc": null,
+                      "PublishedUtc": null,
+                      "CreatedUtc": null,
+                      "Owner": "4t6jnb9m90vpz6m1ygvt0axzmg",
+                      "Author": "admin",
+                      "LinkMenuItemPart": {
+                        "Url": null,
+                        "Target": null
+                      },
+                      "LinkMenuItem": {},
+                      "MenuItemPermissionPart": {
+                        "PermissionNames": []
+                      }
+                    },
+                    {
+                      "ContentItemId": "4ak3brwzzxe5zv34jp03x7e2cx",
+                      "ContentItemVersionId": null,
+                      "ContentType": "LinkMenuItem",
+                      "DisplayText": "Beauty & grooming",
+                      "Latest": false,
+                      "Published": false,
+                      "ModifiedUtc": null,
+                      "PublishedUtc": null,
+                      "CreatedUtc": null,
+                      "Owner": "4t6jnb9m90vpz6m1ygvt0axzmg",
+                      "Author": "admin",
+                      "LinkMenuItemPart": {
+                        "Url": null,
+                        "Target": null
+                      },
+                      "LinkMenuItem": {},
+                      "MenuItemPermissionPart": {
+                        "PermissionNames": []
+                      }
+                    },
+                    {
+                      "ContentItemId": "499n91xnqh6ny3sn5ra4tz5p57",
+                      "ContentItemVersionId": null,
+                      "ContentType": "LinkMenuItem",
+                      "DisplayText": "Health",
+                      "Latest": false,
+                      "Published": false,
+                      "ModifiedUtc": null,
+                      "PublishedUtc": null,
+                      "CreatedUtc": null,
+                      "Owner": "4t6jnb9m90vpz6m1ygvt0axzmg",
+                      "Author": "admin",
+                      "LinkMenuItemPart": {
+                        "Url": null,
+                        "Target": null
+                      },
+                      "LinkMenuItem": {},
+                      "MenuItemPermissionPart": {
+                        "PermissionNames": []
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "@WeldedPartSettings": {
+            "MenuPart": {
+              "Position": "3"
+            },
+            "MenuItemsListPart": {
+              "Position": "4"
+            }
+          }
+        },
+        {
+          "ContentItemId": "4z43mskgzgze54gt9643jkrp4v",
+          "ContentItemVersionId": "4shwf9v7yg9rp797cr5h4nahw7",
+          "ContentType": "ThemeCategory",
+          "DisplayText": "Food & drink",
+          "Latest": true,
+          "Published": true,
+          "ThemeCategory": {},
+          "TitlePart": {
+            "Title": "Food & drink"
+          }
+        },
+        {
+          "ContentItemId": "4r3hhf4rbsnjn6rwv31hbx2nx9",
+          "ContentItemVersionId": "4qd6s7seczz2fxr8smyye1ycxe",
+          "ContentType": "ThemeCategory",
+          "DisplayText": "Fitness",
+          "Latest": true,
+          "Published": true,
+          "ThemeCategory": {},
+          "TitlePart": {
+            "Title": "Fitness"
+          }
+        },
+        {
+          "ContentItemId": "4w19mrt12g120zk8t9m3q6wmds",
+          "ContentItemVersionId": "4jq4brcm3dycstfzqdcsnwv1nw",
+          "ContentType": "ThemeCategory",
+          "DisplayText": "Beauty & grooming",
+          "Latest": true,
+          "Published": true,
+          "ThemeCategory": {},
+          "TitlePart": {
+            "Title": "Beauty & grooming"
+          }
+        },
+        {
+          "ContentItemId": "4rj50ms86914qzywn9vexhhscr",
+          "ContentItemVersionId": "4byv1fd6ad6yqterwp9tfky34m",
+          "ContentType": "ThemeCategory",
+          "DisplayText": "Health",
+          "Latest": true,
+          "Published": true,
+          "ThemeCategory": {},
+          "TitlePart": {
+            "Title": "Health"
+          }
+        },
+        {
+          "ContentItemId": "45564m4kz1x683nnf46q9p4wn6",
+          "ContentItemVersionId": "49p2dk2yj70fes0f6erwhk9scc",
+          "ContentType": "Theme",
+          "DisplayText": "Saffron",
+          "Latest": true,
+          "Published": true,
+          "Theme": {
+            "Title": {
+              "Text": "Saffron"
+            },
+            "ThemeCategorie": {
+              "ContentItemIds": [
+                "4z43mskgzgze54gt9643jkrp4v"
+              ]
+            },
+            "ThemesImage": {
+              "Paths": [
+                "terminal.png"
+              ],
+              "MediaTexts": [
+                ""
+              ]
+            },
+            "Tagline": {
+              "Text": "Full-service dining rooms"
+            },
+            "Tag": {
+              "Text": "Restaurant"
+            },
+            "Slug": {
+              "Text": "saffron"
+            },
+            "IsFeatured": {
+              "Value": false
+            }
+          },
+          "HtmlBodyPart": {
+            "Html": ""
+          },
+          "TitlePart": {
+            "Title": "Saffron"
+          }
+        },
+        {
+          "ContentItemId": "4jmbr8wv678vq5xpa777dn4451",
+          "ContentItemVersionId": "4vqpj1r3jhzcv1dwhwtgp76em4",
+          "ContentType": "Theme",
+          "DisplayText": "Crumb",
+          "Latest": true,
+          "Published": true,
+          "Theme": {
+            "Title": {
+              "Text": "Crumb"
+            },
+            "ThemeCategorie": {
+              "ContentItemIds": [
+                "4z43mskgzgze54gt9643jkrp4v"
+              ]
+            },
+            "ThemesImage": {
+              "Paths": [],
+              "MediaTexts": []
+            },
+            "Tagline": {
+              "Text": "Bakeries, cafés, coffee bars"
+            },
+            "Tag": {
+              "Text": "Bakery & café"
+            },
+            "Slug": {
+              "Text": "crumb"
+            },
+            "IsFeatured": {
+              "Value": false
+            }
+          },
+          "HtmlBodyPart": {
+            "Html": ""
+          },
+          "TitlePart": {
+            "Title": "Crumb"
+          }
+        },
+        {
+          "ContentItemId": "483j2m3tteszvzph7ydxyn4z50",
+          "ContentItemVersionId": "49jqp57py5rr7xmy40vdcnv6mk",
+          "ContentType": "Theme",
+          "DisplayText": "Forge",
+          "Latest": true,
+          "Published": true,
+          "Theme": {
+            "Title": {
+              "Text": "Forge"
+            },
+            "ThemeCategorie": {
+              "ContentItemIds": [
+                "4r3hhf4rbsnjn6rwv31hbx2nx9"
+              ]
+            },
+            "ThemesImage": {
+              "Paths": [],
+              "MediaTexts": []
+            },
+            "Tagline": {
+              "Text": "Barbell gyms, CrossFit boxes"
+            },
+            "Tag": {
+              "Text": "Strength gym"
+            },
+            "Slug": {
+              "Text": "forge"
+            },
+            "IsFeatured": {
+              "Value": false
+            }
+          },
+          "HtmlBodyPart": {
+            "Html": ""
+          },
+          "TitlePart": {
+            "Title": "Forge"
+          }
+        },
+        {
+          "ContentItemId": "4t2a82qyxvr601gansc85sssxj",
+          "ContentItemVersionId": "4rsvr84sfwvcj0j7xm33kek749",
+          "ContentType": "Theme",
+          "DisplayText": "Stillwater",
+          "Latest": true,
+          "Published": true,
+          "Theme": {
+            "Title": {
+              "Text": "Stillwater"
+            },
+            "ThemeCategorie": {
+              "ContentItemIds": [
+                "4r3hhf4rbsnjn6rwv31hbx2nx9"
+              ]
+            },
+            "ThemesImage": {
+              "Paths": [],
+              "MediaTexts": []
+            },
+            "Tagline": {
+              "Text": "Yoga, pilates, breathwork studios"
+            },
+            "Tag": {
+              "Text": "Yoga & pilates"
+            },
+            "Slug": {
+              "Text": "stillwater"
+            },
+            "IsFeatured": {
+              "Value": false
+            }
+          },
+          "HtmlBodyPart": {
+            "Html": ""
+          },
+          "TitlePart": {
+            "Title": "Stillwater"
+          }
+        },
+        {
+          "ContentItemId": "4fjnph3r8e3mmrf2psv21v7edf",
+          "ContentItemVersionId": "4dv3g40t8qgar3tt3gb4v1vnm2",
+          "ContentType": "Theme",
+          "DisplayText": "Lumière",
+          "Latest": true,
+          "Published": true,
+          "Theme": {
+            "Title": {
+              "Text": "Lumière"
+            },
+            "ThemeCategorie": {
+              "ContentItemIds": [
+                "4w19mrt12g120zk8t9m3q6wmds"
+              ]
+            },
+            "ThemesImage": {
+              "Paths": [],
+              "MediaTexts": []
+            },
+            "Tagline": {
+              "Text": "Hair salons and colourists"
+            },
+            "Tag": {
+              "Text": "Hair salon"
+            },
+            "Slug": {
+              "Text": "lumiere"
+            },
+            "IsFeatured": {
+              "Value": false
+            }
+          },
+          "HtmlBodyPart": {
+            "Html": ""
+          },
+          "TitlePart": {
+            "Title": "Lumière"
+          }
+        },
+        {
+          "ContentItemId": "4kd0rmq7v00w06bjf73356c64z",
+          "ContentItemVersionId": "4atmhqxv7acje3b8b5wvhb6ama",
+          "ContentType": "Theme",
+          "DisplayText": "Ironclad",
+          "Latest": true,
+          "Published": true,
+          "Theme": {
+            "Title": {
+              "Text": "Ironclad"
+            },
+            "ThemeCategorie": {
+              "ContentItemIds": [
+                "4w19mrt12g120zk8t9m3q6wmds"
+              ]
+            },
+            "ThemesImage": {
+              "Paths": [],
+              "MediaTexts": []
+            },
+            "Tagline": {
+              "Text": "Barbers and grooming rooms"
+            },
+            "Tag": {
+              "Text": "Barber shop"
+            },
+            "Slug": {
+              "Text": "ironclad"
+            },
+            "IsFeatured": {
+              "Value": false
+            }
+          },
+          "HtmlBodyPart": {
+            "Html": ""
+          },
+          "TitlePart": {
+            "Title": "Ironclad"
+          }
+        },
+        {
+          "ContentItemId": "4pgfskn4j90e17xezr6cy7ewda",
+          "ContentItemVersionId": "4hdztcgr4wyf0wmg9a3dbc27wb",
+          "ContentType": "Theme",
+          "DisplayText": "Northline",
+          "Latest": true,
+          "Published": true,
+          "Theme": {
+            "Title": {
+              "Text": "Northline"
+            },
+            "ThemeCategorie": {
+              "ContentItemIds": [
+                "4rj50ms86914qzywn9vexhhscr"
+              ]
+            },
+            "ThemesImage": {
+              "Paths": [],
+              "MediaTexts": []
+            },
+            "Tagline": {
+              "Text": "GP practices and clinics"
+            },
+            "Tag": {
+              "Text": "Family clinic"
+            },
+            "Slug": {
+              "Text": "northline"
+            },
+            "IsFeatured": {
+              "Value": false
+            }
+          },
+          "HtmlBodyPart": {
+            "Html": ""
+          },
+          "TitlePart": {
+            "Title": "Northline"
+          }
+        },
+        {
+          "ContentItemId": "4jjqkbsmwt3ew5wt70zr0r9swx",
+          "ContentItemVersionId": "4ammma02zzf0tse70trzcxtzms",
+          "ContentType": "Theme",
+          "DisplayText": "Brightsmile",
+          "Latest": true,
+          "Published": true,
+          "Theme": {
+            "Title": {
+              "Text": "Brightsmile"
+            },
+            "ThemeCategorie": {
+              "ContentItemIds": [
+                "4rj50ms86914qzywn9vexhhscr"
+              ]
+            },
+            "ThemesImage": {
+              "Paths": [],
+              "MediaTexts": []
+            },
+            "Tagline": {
+              "Text": "Dentists and orthodontists"
+            },
+            "Tag": {
+              "Text": "Dental practice"
+            },
+            "Slug": {
+              "Text": "brightsmile"
+            },
+            "IsFeatured": {
+              "Value": false
+            }
+          },
+          "HtmlBodyPart": {
+            "Html": ""
+          },
+          "TitlePart": {
+            "Title": "Brightsmile"
+          }
+        },
+        {
+          "ContentItemId": "4w43bvz2yfaw0182w0sza1kdcf",
+          "ContentItemVersionId": "4h3crf5qba86v23sbapsjw4ywg",
+          "ContentType": "ThemesPage",
+          "DisplayText": "Themes Page",
+          "Latest": true,
+          "Published": true,
+          "ThemesPage": {
+            "Themes": {
+              "ContentItemIds": [
+                "45564m4kz1x683nnf46q9p4wn6",
+                "4jmbr8wv678vq5xpa777dn4451",
+                "483j2m3tteszvzph7ydxyn4z50",
+                "4t2a82qyxvr601gansc85sssxj",
+                "4fjnph3r8e3mmrf2psv21v7edf",
+                "4kd0rmq7v00w06bjf73356c64z",
+                "4pgfskn4j90e17xezr6cy7ewda",
+                "4jjqkbsmwt3ew5wt70zr0r9swx"
+              ]
+            }
+          },
+          "AutoroutePart": {
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false,
+            "Path": "themes"
+          },
+          "TitlePart": {
+            "Title": "Themes Page"
+          }
         }
       ]
     }

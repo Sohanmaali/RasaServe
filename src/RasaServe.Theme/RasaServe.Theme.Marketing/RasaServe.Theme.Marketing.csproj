@@ -1,4 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+  </PropertyGroup>
+
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
@@ -6,13 +11,10 @@
   <ItemGroup>
     <PackageReference Include="OrchardCore.Theme.Targets" />
     <PackageReference Include="OrchardCore.ContentManagement" />
+    <PackageReference Include="OrchardCore.Media.Abstractions" />
+    <PackageReference Include="OrchardCore.Menu" />
     <PackageReference Include="OrchardCore.DisplayManagement" />
     <PackageReference Include="OrchardCore.ResourceManagement" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Recipes\" />
-    <Folder Include="Views\" />
   </ItemGroup>
 
 </Project>

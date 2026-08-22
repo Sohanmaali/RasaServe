@@ -1,1 +1,113 @@
-<div>hello</div>
+@{
+    // Bump when css/js change so proxies and browsers pick the new files up.
+    var assets = "3.2.0";
+    var css = Url.Content("~/RasaServe.Theme.Marketing/css/marketing.css") + "?v=" + assets;
+    var js = Url.Content("~/RasaServe.Theme.Marketing/js/marketing.js") + "?v=" + assets;
+
+    // PLACEHOLDER BRAND - change this one line to rename the site everywhere
+    // on this page. Site.SiteName is used for the title and copyright.
+    var brand = "Northform";
+}
+<!DOCTYPE html>
+<html lang="@Orchard.CultureName()" dir="@Orchard.CultureDir()">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5f1" />
+    <title>@RenderTitleSegments(Site.SiteName, "before")</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="@css" />
+
+    <resources type="Header" />
+    @await RenderSectionAsync("HeadMeta", required: false)
+</head>
+<body>
+    <a class="rs-skip" href="#main">Skip to content</a>
+
+    <header class="rs-header" data-rs-header>
+        <div class="rs-shell rs-header__bar">
+            <a class="rs-logo" href="@Url.Content("~/")">
+                @brand<span class="rs-logo__dot" aria-hidden="true"></span>
+            </a>
+
+            @* The bar is the "Main Menu" content item (Content > Menus). The anchors
+               come from Views/Menu-MainMenu.cshtml, which is why there is no list
+               markup to unpick here. *@
+            <nav class="rs-nav" data-rs-nav aria-label="Primary">
+                <menu alias="alias:main-menu"></menu>
+            </nav>
+
+            <div class="rs-header__cta">
+                <a class="rs-btn rs-btn--ghost" href="@Url.Content("~/Login")">Sign in</a>
+                <a class="rs-btn rs-btn--ink" href="#start">Start my site</a>
+            </div>
+
+            <button class="rs-burger" type="button" data-rs-burger aria-expanded="false" aria-controls="rs-drawer" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <div class="rs-drawer" id="rs-drawer" data-rs-drawer>
+            <menu alias="alias:main-menu"></menu>
+            <a href="@Url.Content("~/Login")">Sign in</a>
+            <a class="rs-btn rs-btn--ink rs-btn--block" href="#start">Start my site</a>
+        </div>
+    </header>
+
+    @* No container here on purpose: content templates decide their own width so
+       the landing page can run full-bleed. Ordinary pages wrap themselves. *@
+    <main id="main">
+        @await RenderSectionAsync("Messages", required: false)
+        @await RenderBodyAsync()
+    </main>
+
+    <footer class="rs-footer">
+        <div class="rs-shell">
+            <div class="rs-footer__grid">
+                <div>
+                    <a class="rs-logo" href="@Url.Content("~/")" style="margin-bottom:1rem">
+                        @brand<span class="rs-logo__dot" aria-hidden="true"></span>
+                    </a>
+                    <p style="max-width:34ch">Website themes for restaurants, gyms, salons and clinics &mdash; built into finished sites.</p>
+                </div>
+                <div>
+                    <h4>Themes</h4>
+                    <ul>
+                        <li><a href="#themes">Food &amp; drink</a></li>
+                        <li><a href="#themes">Fitness</a></li>
+                        <li><a href="#themes">Beauty &amp; grooming</a></li>
+                        <li><a href="#themes">Health</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#included">What's included</a></li>
+                        <li><a href="#how">How it works</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Account</h4>
+                    <ul>
+                        <li><a href="@Url.Content("~/Login")">Sign in</a></li>
+                        <li><a href="#start">Start my site</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="rs-footer__base">
+                <span>&copy; @DateTime.UtcNow.Year @Site.SiteName</span>
+                <span>Built on Orchard Core</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="@js" defer></script>
+    <resources type="Footer" />
+</body>
+</html>
