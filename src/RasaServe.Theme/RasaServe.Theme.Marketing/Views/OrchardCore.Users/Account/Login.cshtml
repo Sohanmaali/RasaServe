@@ -1,0 +1,62 @@
+@using RasaServe.Theme.Marketing.Constants
+@{
+    var brand = "Northform";
+}
+
+<style asp-name="@MarketingResourcesNames.MarketingAuthStyle"></style>
+
+<section class="rs-auth">
+
+    <div class="rs-auth__aside">
+        <a class="rs-auth__brand" href="@Url.Content("~/")">
+            @brand<span class="rs-auth__brand-dot" aria-hidden="true"></span>
+        </a>
+
+        <div class="rs-auth__pitch">
+            <h1>@T["Welcome back"]</h1>
+            <p>@T["Sign in to manage your site - swap the theme, edit your hours, update the menu, publish when you're ready."]</p>
+
+            <div class="rs-auth__points">
+                <div class="rs-auth__point">
+                    <span class="rs-auth__point-num" aria-hidden="true">01</span>
+                    <div>
+                        <strong>@T["Your site, your words"]</strong>
+                        <p>@T["Edit any page without touching a line of code."]</p>
+                    </div>
+                </div>
+                <div class="rs-auth__point">
+                    <span class="rs-auth__point-num" aria-hidden="true">02</span>
+                    <div>
+                        <strong>@T["Change theme any time"]</strong>
+                        <p>@T["Your content stays put when the design changes."]</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rs-auth__aside-foot">
+            &copy; @DateTime.UtcNow.Year @Site.SiteName
+        </div>
+    </div>
+
+    <div class="rs-auth__main">
+        <div class="rs-auth__card">
+
+            <h2>@T["Sign in"]</h2>
+            <p class="rs-auth__sub">@T["Use the username or email address you signed up with."]</p>
+
+            @if (!ViewContext.ModelState.IsValid)
+            {
+                <div class="rs-alert rs-alert--bad" role="alert">
+                    <div asp-validation-summary="ModelOnly"></div>
+                </div>
+            }
+
+            <div class="rs-auth__shape">
+                @await DisplayAsync(Model)
+            </div>
+
+        </div>
+    </div>
+
+</section>

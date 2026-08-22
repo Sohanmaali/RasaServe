@@ -17,4 +17,9 @@
     <PackageReference Include="OrchardCore.ResourceManagement" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\RasaServe\RasaServe.Resources\RasaServe.Resources.csproj" />
+    <ProjectReference Include="..\..\RasaServe.Core\RasaServe.User\RasaServe.User.csproj" />
+  </ItemGroup>
+
 </Project>

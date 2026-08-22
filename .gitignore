@@ -1,7 +1,7 @@
 .env
 src/RasaServe.App/App_Data/
 **/wwwroot/dist/
-*.user
+*.csproj.user
 src/RasaServe.Theme/RasaServe.Theme.Admin/obj/
 src/RasaServe.Theme/RasaServe.Theme.Marketing/obj/
 src/RasaServe.Theme/RasaServe.Theme.Restaurant/obj/
@@ -20,3 +20,11 @@ src/RasaServe.Theme/RasaServe.Admin.Theme/bin/
 .vs/
 Doc/
 src/RasaServe.App/wwwroot/Default/
+src/RasaServe.Core/RasaServe.User/obj/
+src/RasaServe.Core/RasaServe.User/bin/
+src/RasaServe/RasaServe.Resources/obj/
+src/RasaServe/RasaServe.Resources/bin/
+src/RasaServe.Core/Restaurant.ThemeProvisioning/obj/
+src/RasaServe.Modules/Restaurant.ThemeProvisioning/obj/
+src/RasaServe.Theme/RasaServe.Theme.Restaurant.Saffron/obj/
+src/RasaServe.Theme/RasaServe.Theme.Restaurant.Saffron/bin/

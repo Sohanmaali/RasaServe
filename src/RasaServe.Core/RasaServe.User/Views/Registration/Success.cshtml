@@ -1,0 +1,42 @@
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4 p-md-5 text-center">
+
+                    <div class="mb-4">
+                        <div class="d-inline-flex align-items-center justify-content-center
+                            rounded-circle bg-success-subtle text-success"
+                             style="width: 72px; height: 72px;">
+                            <i class="fa-solid fa-check fa-2x"></i>
+                        </div>
+                    </div>
+
+                    <h1 class="h3 fw-bold mb-3">
+                        Registration Successful!
+                    </h1>
+
+                    <p class="text-body-secondary mb-4">
+                        Your account has been created successfully.
+                        You can now sign in using your username and password.
+                    </p>
+
+                    <div class="d-grid">
+                        <a href="@Url.Action("Login", "Account" , new { area="OrchardCore.Users" })"
+                           class="btn btn-dark btn-lg">
+                            <i class="fa-solid fa-right-to-bracket me-2"></i>
+                            Go to Login
+                        </a>
+                    </div>
+
+                    <p class="small text-body-secondary mt-4 mb-0">
+                        Thank you for creating an account with us.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

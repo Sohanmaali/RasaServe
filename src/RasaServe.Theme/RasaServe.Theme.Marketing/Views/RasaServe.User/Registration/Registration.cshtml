@@ -1,0 +1,167 @@
+@using RasaServe.Theme.Marketing.Constants
+@model RasaServe.User.ViewModels.RegistrationViewModel
+
+@{
+    var brand = "Northform";
+    var loginUrl = Url.Action("Login", "Account", new { area = "OrchardCore.Users" });
+}
+
+<style asp-name="@MarketingResourcesNames.MarketingAuthStyle"></style>
+
+<section class="rs-auth">
+
+    <div class="rs-auth__aside">
+        <a class="rs-auth__brand" href="@Url.Content("~/")">
+            @brand<span class="rs-auth__brand-dot" aria-hidden="true"></span>
+        </a>
+
+        <div class="rs-auth__pitch">
+            <h1>@T["Start your site"]</h1>
+            <p>@T["One account gets you the theme catalogue, a working site, and a domain in your own name."]</p>
+
+            <div class="rs-auth__points">
+                <div class="rs-auth__point">
+                    <span class="rs-auth__point-num" aria-hidden="true">01</span>
+                    <div>
+                        <strong>@T["Pick a theme"]</strong>
+                        <p>@T["Eight designs built for restaurants, gyms, salons and clinics."]</p>
+                    </div>
+                </div>
+                <div class="rs-auth__point">
+                    <span class="rs-auth__point-num" aria-hidden="true">02</span>
+                    <div>
+                        <strong>@T["We build it out"]</strong>
+                        <p>@T["Your words, your photos, your hours - set up as a finished site."]</p>
+                    </div>
+                </div>
+                <div class="rs-auth__point">
+                    <span class="rs-auth__point-num" aria-hidden="true">03</span>
+                    <div>
+                        <strong>@T["It stays yours"]</strong>
+                        <p>@T["The domain is registered in your name and your content exports whenever you want it."]</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rs-auth__aside-foot">
+            &copy; @DateTime.UtcNow.Year @Site.SiteName
+        </div>
+    </div>
+
+    <div class="rs-auth__main">
+        <div class="rs-auth__card">
+
+            <h2>@T["Create your account"]</h2>
+            <p class="rs-auth__sub">@T["A few details and your site is underway."]</p>
+
+            @if (!ViewContext.ModelState.IsValid)
+            {
+                <div class="rs-alert rs-alert--bad" role="alert">
+                    <div asp-validation-summary="ModelOnly"></div>
+                </div>
+            }
+
+            <form class="rs-form"
+                  asp-area="RasaServe.User"
+                  asp-controller="Registration"
+                  asp-action="UserRegistration"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div class="rs-field">
+                    <label asp-for="UserName">@T["Username"]</label>
+                    <input asp-for="UserName" class="rs-input" autocomplete="username" placeholder="@T["How you'll sign in"]" />
+                    <span asp-validation-for="UserName"></span>
+                </div>
+
+                <div class="rs-form__row">
+                    <div class="rs-field">
+                        <label asp-for="FirstName">@T["First name"]</label>
+                        <input asp-for="FirstName" class="rs-input" autocomplete="given-name" placeholder="@T["First name"]" />
+                        <span asp-validation-for="FirstName"></span>
+                    </div>
+
+                    <div class="rs-field">
+                        <label asp-for="LastName">@T["Last name"]</label>
+                        <input asp-for="LastName" class="rs-input" autocomplete="family-name" placeholder="@T["Last name"]" />
+                        <span asp-validation-for="LastName"></span>
+                    </div>
+                </div>
+
+                <div class="rs-field">
+                    <label asp-for="Email">@T["Email address"]</label>
+                    <input asp-for="Email" class="rs-input" type="email" autocomplete="email" placeholder="name@example.com" />
+                    <span asp-validation-for="Email"></span>
+                </div>
+
+                <div class="rs-field">
+                    <label asp-for="MobileNumber">@T["Mobile number"]</label>
+                    <input asp-for="MobileNumber" class="rs-input" type="tel" autocomplete="tel" placeholder="@T["10-digit mobile number"]" />
+                    <span asp-validation-for="MobileNumber"></span>
+                </div>
+
+                <div class="rs-field">
+                    <label asp-for="Password">@T["Password"]</label>
+                    <div class="rs-field__lock">
+                        <input asp-for="Password" class="rs-input" type="password" autocomplete="new-password" placeholder="@T["Choose a password"]" />
+                        <button type="button" class="rs-peek" data-rs-peek="#Password" aria-label="@T["Show password"]">
+                            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <span asp-validation-for="Password"></span>
+                </div>
+
+                <div class="rs-field">
+                    <label asp-for="ConfirmPassword">@T["Confirm password"]</label>
+                    <div class="rs-field__lock">
+                        <input asp-for="ConfirmPassword" class="rs-input" type="password" autocomplete="new-password" placeholder="@T["Type it once more"]" />
+                        <button type="button" class="rs-peek" data-rs-peek="#ConfirmPassword" aria-label="@T["Show password"]">
+                            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <span asp-validation-for="ConfirmPassword"></span>
+                </div>
+
+                <div class="rs-form__submit">
+                    <button type="submit" class="rs-btn rs-btn--ink rs-btn--lg rs-btn--block">
+                        @T["Create account"]
+                    </button>
+                </div>
+
+            </form>
+
+            <p class="rs-auth__alt">
+                @T["Already have an account?"] <a href="@loginUrl">@T["Sign in"]</a>
+            </p>
+
+        </div>
+    </div>
+
+</section>
+
+<script at="Foot">
+    document.addEventListener('click', function (e) {
+        var button = e.target.closest('[data-rs-peek]');
+        if (!button) {
+            return;
+        }
+
+        var input = document.querySelector(button.getAttribute('data-rs-peek'));
+        if (!input) {
+            return;
+        }
+
+        var hidden = input.type === 'password';
+        input.type = hidden ? 'text' : 'password';
+
+        var icon = button.querySelector('i');
+        if (icon) {
+            icon.classList.toggle('fa-eye', !hidden);
+            icon.classList.toggle('fa-eye-slash', hidden);
+        }
+
+        button.setAttribute('aria-label', hidden ? '@T["Hide password"]' : '@T["Show password"]');
+    });
+</script>

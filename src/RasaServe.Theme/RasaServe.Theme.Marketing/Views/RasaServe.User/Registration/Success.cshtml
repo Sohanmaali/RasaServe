@@ -1,0 +1,33 @@
+@{
+    var loginUrl = Url.Action("Login", "Account", new { area = "OrchardCore.Users" });
+}
+
+<style asp-name="rs-auth" asp-src="~/RasaServe.Theme.Marketing/css/auth.css" at="Head"></style>
+
+<section class="rs-auth rs-auth--solo">
+    <div class="rs-auth__main">
+        <div class="rs-auth__card rs-auth__card--center">
+
+            <div class="rs-auth__mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                </svg>
+            </div>
+
+            <h2>@T["You're signed up"]</h2>
+            <p class="rs-auth__sub">
+                @T["Your account is ready. Sign in with your username and password to pick a theme and start your site."]
+            </p>
+
+            <a class="rs-btn rs-btn--ink rs-btn--lg rs-btn--block" href="@loginUrl">
+                @T["Sign in"]
+            </a>
+
+            <p class="rs-auth__alt">
+                @T["Not ready yet?"] <a href="@Url.Content("~/")">@T["Back to the themes"]</a>
+            </p>
+
+        </div>
+    </div>
+</section>

@@ -1,0 +1,127 @@
+@using RasaServe.Theme.Restaurant.Saffron.Constants
+@{
+    // Static for now — becomes Restaurant/Location module data once those land.
+    var brand = string.IsNullOrWhiteSpace(Site.SiteName) ? "Saffron" : Site.SiteName;
+
+    var nav = new[]
+    {
+        new { Label = "Menu", Href = "#menu" },
+        new { Label = "Our story", Href = "#story" },
+        new { Label = "Gallery", Href = "#gallery" },
+        new { Label = "Find us", Href = "#visit" },
+    };
+}
+<!DOCTYPE html>
+<html lang="@Orchard.CultureName()" dir="@Orchard.CultureDir()">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fbf6ee" />
+    <title>@RenderTitleSegments(Site.SiteName, "before")</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@@400;500;600&display=swap" rel="stylesheet" />
+    <style asp-name="bootstrap" version="5" at="Head"></style>
+    <style asp-name="@SaffronResourcesNames.SaffronStyle"></style>
+
+    <resources type="Header" />
+    @await RenderSectionAsync("HeadMeta", required: false)
+</head>
+<body>
+    <a class="sf-skip" href="#main">Skip to content</a>
+
+    <header class="sf-header" data-sf-header>
+        <div class="sf-shell sf-header__bar">
+
+            <a class="sf-logo" href="@Url.Content("~/")">
+                @brand<span class="sf-logo__mark" aria-hidden="true"></span>
+            </a>
+
+            <nav class="sf-nav" aria-label="Primary">
+                @foreach (var item in nav)
+                {
+                    <a href="@item.Href">@item.Label</a>
+                }
+            </nav>
+
+            <div class="sf-header__cta">
+                <a class="sf-btn sf-btn--ghost" href="tel:+910000000000">Call us</a>
+                <a class="sf-btn sf-btn--solid" href="#book">Book a table</a>
+            </div>
+
+            <button class="sf-burger"
+                    type="button"
+                    data-sf-burger
+                    aria-expanded="false"
+                    aria-controls="sf-drawer"
+                    aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+
+        <div class="sf-drawer" id="sf-drawer" data-sf-drawer data-sf-open="false">
+            @foreach (var item in nav)
+            {
+                <a href="@item.Href">@item.Label</a>
+            }
+            <a class="sf-btn sf-btn--solid sf-btn--block" href="#book">Book a table</a>
+        </div>
+    </header>
+
+    <main id="main">
+        @await RenderSectionAsync("Messages", required: false)
+        @await RenderBodyAsync()
+    </main>
+
+    <footer class="sf-footer">
+        <div class="sf-shell">
+            <div class="sf-footer__grid">
+                <div>
+                    <a class="sf-logo" href="@Url.Content("~/")">
+                        @brand<span class="sf-logo__mark" aria-hidden="true"></span>
+                    </a>
+                    <p style="max-width:34ch;margin-top:1rem;color:var(--sf-ink-2)">
+                        Modern Indian cooking, lunch through late. Walk in, or book a table and we&rsquo;ll hold it.
+                    </p>
+                </div>
+                <div>
+                    <h4>Eat</h4>
+                    <ul>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#menu">Set lunch</a></li>
+                        <li><a href="#book">Reservations</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>About</h4>
+                    <ul>
+                        <li><a href="#story">Our story</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#visit">Opening hours</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Visit</h4>
+                    <ul>
+                        <li><a href="#visit">Find us</a></li>
+                        <li><a href="tel:+910000000000">+91 00000 00000</a></li>
+                        <li><a href="mailto:hello@@example.com">hello@@example.com</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sf-footer__base">
+                <span>&copy; @DateTime.UtcNow.Year @brand</span>
+                <span>Saffron &mdash; a RasaServe theme</span>
+            </div>
+        </div>
+    </footer>
+
+    <script asp-name="@SaffronResourcesNames.SaffronJs" at="Foot"></script>
+    <resources type="Footer" />
+</body>
+</html>

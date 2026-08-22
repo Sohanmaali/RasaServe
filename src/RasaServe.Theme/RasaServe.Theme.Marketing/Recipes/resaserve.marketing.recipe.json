@@ -54,13 +54,23 @@
         "OrchardCore.Widgets",
         "RasaServe.Theme.Marketing",
         "RasaServe.Admin.Theme",
-        "SafeMode"
+
+        "RasaServe.User"
       ]
     },
     {
       "name": "themes",
       "admin": "RasaServe.Admin.Theme",
       "site": "RasaServe.Theme.Marketing"
+    },
+    {
+      // Admin > Security > Settings > User Login (/Admin/Settings/userLogin).
+      // "Use site theme for login page" - renders the login page with the site theme so
+      // the RasaServe.Theme.Marketing Account/Login.cshtml override is used.
+      "name": "Settings",
+      "LoginSettings": {
+        "UseSiteTheme": true
+      }
     },
     {
       "name": "Roles",
@@ -779,7 +789,7 @@
           "Published": true,
           "LandingPage": {},
           "AutoroutePart": {
-            "SetHomepage": false,
+            "SetHomepage": true,
             "Disabled": false,
             "RouteContainedItems": false,
             "Absolute": false,

@@ -1,0 +1,389 @@
+/* ==========================================================================
+   Marketing site - account pages (register, and any sign-in screen that
+   follows).
+
+   Same two-panel split the rest of the site earns its calm from: a dark panel
+   that carries the pitch, a paper panel that carries the work. The form is the
+   only thing on the page asking for attention, so it gets the white card and
+   everything else stays hairlines and air.
+
+   Depends on the tokens in marketing.css - this file defines no colours of
+   its own.
+   ========================================================================== */
+
+.rs-auth {
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  min-height: calc(100vh - 5rem);
+}
+
+/* ---------------------------------------------------------- left panel --- */
+
+.rs-auth__aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 4rem);
+  background: var(--rs-dark);
+  color: var(--rs-ink-dark-2);
+}
+
+.rs-auth__brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .1rem;
+  font-family: var(--rs-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  color: var(--rs-ink-dark);
+  text-decoration: none;
+}
+.rs-auth__brand-dot {
+  width: .38rem; height: .38rem; border-radius: 50%;
+  background: var(--rs-accent);
+}
+
+.rs-auth__pitch h1 {
+  font-size: clamp(2.1rem, 3.4vw, 3.1rem);
+  color: var(--rs-ink-dark);
+  margin-bottom: .75rem;
+}
+.rs-auth__pitch p {
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--rs-ink-dark-2);
+  max-width: 42ch;
+  margin: 0;
+}
+
+/* Numbered points, same device as the "what's included" grid. */
+.rs-auth__points {
+  display: grid;
+  gap: 0;
+  margin-top: 2.75rem;
+  border-top: 1px solid var(--rs-rule-dark);
+}
+.rs-auth__point {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 1rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--rs-rule-dark);
+}
+.rs-auth__point-num {
+  font-family: var(--rs-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--rs-accent);
+  line-height: 1.5;
+}
+.rs-auth__point strong {
+  display: block;
+  font-weight: 500;
+  color: var(--rs-ink-dark);
+  margin-bottom: .15rem;
+}
+.rs-auth__point p {
+  font-size: .92rem;
+  line-height: 1.55;
+  color: var(--rs-ink-dark-2);
+  margin: 0;
+}
+
+.rs-auth__aside-foot {
+  font-size: .82rem;
+  color: var(--rs-ink-dark-2);
+  opacity: .75;
+}
+
+/* --------------------------------------------------------- right panel --- */
+
+.rs-auth__main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3rem);
+  background: var(--rs-paper);
+}
+
+.rs-auth__card {
+  width: 100%;
+  max-width: 30rem;
+}
+
+.rs-auth__card > h2 {
+  font-size: clamp(1.7rem, 2.6vw, 2.15rem);
+  margin-bottom: .5rem;
+}
+.rs-auth__sub {
+  font-size: .98rem;
+  color: var(--rs-ink-2);
+  margin-bottom: 2rem;
+}
+
+/* -------------------------------------------------------------- alerts --- */
+
+.rs-alert {
+  display: flex;
+  gap: .7rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--rs-rule);
+  border-radius: var(--rs-radius-sm);
+  font-size: .92rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+.rs-alert--ok {
+  background: var(--rs-card);
+  border-inline-start: 3px solid #3f7d54;
+  color: var(--rs-ink);
+}
+.rs-alert--bad {
+  background: var(--rs-accent-sof);
+  border-inline-start: 3px solid var(--rs-accent);
+  color: var(--rs-ink);
+}
+.rs-alert ul { margin: 0; padding-inline-start: 1.1rem; }
+.rs-alert p:last-child { margin-bottom: 0; }
+
+/* --------------------------------------------------------------- form --- */
+
+.rs-form { display: grid; gap: 1.15rem; }
+
+.rs-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+}
+
+.rs-field { display: grid; gap: .4rem; }
+
+.rs-field > label {
+  font-size: .82rem;
+  font-weight: 500;
+  letter-spacing: .01em;
+  color: var(--rs-ink-2);
+}
+
+.rs-input {
+  width: 100%;
+  padding: .78rem .9rem;
+  font: inherit;
+  font-size: .96rem;
+  color: var(--rs-ink);
+  background: var(--rs-card);
+  border: 1px solid var(--rs-rule-2);
+  border-radius: var(--rs-radius-sm);
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.rs-input::placeholder { color: var(--rs-ink-3); }
+.rs-input:hover { border-color: var(--rs-ink-3); }
+.rs-input:focus {
+  outline: none;
+  border-color: var(--rs-accent);
+  box-shadow: 0 0 0 3px var(--rs-accent-sof);
+}
+.rs-input.input-validation-error { border-color: var(--rs-accent); }
+
+/* Password field with the reveal control tucked inside the box. */
+.rs-field__lock { position: relative; }
+.rs-field__lock .rs-input { padding-inline-end: 2.9rem; }
+
+.rs-peek {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 2.9rem;
+  display: grid;
+  place-content: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--rs-ink-3);
+  cursor: pointer;
+  border-radius: var(--rs-radius-sm);
+  transition: color .18s ease;
+}
+.rs-peek:hover { color: var(--rs-ink); }
+
+.rs-field__hint { font-size: .82rem; color: var(--rs-ink-3); }
+
+.field-validation-error,
+.rs-field__error {
+  font-size: .82rem;
+  color: var(--rs-accent-hi);
+}
+
+.rs-form__submit { margin-top: .6rem; }
+
+.rs-auth__alt {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rs-rule);
+  font-size: .92rem;
+  color: var(--rs-ink-2);
+}
+.rs-auth__alt a { color: var(--rs-ink); text-decoration: underline; text-underline-offset: 3px; }
+.rs-auth__alt a:hover { color: var(--rs-accent); }
+
+/* --------------------------------------------------------- responsive --- */
+
+@media (max-width: 940px) {
+  .rs-auth { grid-template-columns: 1fr; min-height: 0; }
+  .rs-auth__aside { gap: 2rem; }
+  .rs-auth__points { margin-top: 1.75rem; }
+  /* The pitch has done its job by the time the form is in view on mobile;
+     keep it short rather than making people scroll past it twice. */
+  .rs-auth__point:nth-child(n+3) { display: none; }
+}
+
+@media (max-width: 560px) {
+  .rs-form__row { grid-template-columns: 1fr; }
+}
+
+/* ------------------------------------------------------- confirmation --- */
+
+/* One-panel variant for the pages that only report an outcome - no pitch
+   needed once someone has already signed up. */
+.rs-auth--solo { grid-template-columns: 1fr; }
+
+.rs-auth__mark {
+  width: 3.5rem;
+  height: 3.5rem;
+  display: grid;
+  place-content: center;
+  margin: 0 auto 1.75rem;
+  border-radius: 50%;
+  background: var(--rs-accent-sof);
+  color: var(--rs-accent);
+}
+.rs-auth__mark svg { width: 1.5rem; height: 1.5rem; }
+
+.rs-auth__card--center { text-align: center; max-width: 34rem; }
+.rs-auth__card--center .rs-auth__sub { margin-inline: auto; max-width: 46ch; }
+.rs-auth__card--center .rs-auth__alt { text-align: center; }
+
+/* ------------------------------------------------- driver-rendered form --- */
+
+/* The login form is built by the OrchardCore.Users display drivers, so its
+   markup is Bootstrap's and not ours to change. Rather than hand-writing the
+   fields (which loses model binding), we render the shape and restyle what it
+   emits so it matches the register form beside it. */
+
+.rs-auth__shape .mb-3 { margin-bottom: 1.15rem !important; }
+
+.rs-auth__shape .form-label {
+  display: block;
+  margin-bottom: .4rem;
+  font-size: .82rem;
+  font-weight: 500;
+  letter-spacing: .01em;
+  color: var(--rs-ink-2);
+}
+
+.rs-auth__shape .form-control {
+  width: 100%;
+  padding: .78rem .9rem;
+  font: inherit;
+  font-size: .96rem;
+  color: var(--rs-ink);
+  background: var(--rs-card);
+  border: 1px solid var(--rs-rule-2);
+  border-radius: var(--rs-radius-sm);
+  box-shadow: none;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.rs-auth__shape .form-control::placeholder { color: var(--rs-ink-3); }
+.rs-auth__shape .form-control:hover { border-color: var(--rs-ink-3); }
+.rs-auth__shape .form-control:focus {
+  outline: none;
+  border-color: var(--rs-accent);
+  box-shadow: 0 0 0 3px var(--rs-accent-sof);
+}
+
+/* Password field: the driver wraps it in an input-group with a reveal button. */
+.rs-auth__shape .input-group { display: flex; }
+.rs-auth__shape .input-group .form-control {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  border-inline-end: 0;
+}
+.rs-auth__shape .input-group .btn {
+  background: var(--rs-card);
+  color: var(--rs-ink-3);
+  border: 1px solid var(--rs-rule-2);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  padding-inline: .9rem;
+}
+.rs-auth__shape .input-group .btn:hover { color: var(--rs-ink); }
+
+.rs-auth__shape .form-check {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: 0;
+}
+.rs-auth__shape .form-check-input {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  flex: none;
+  border: 1px solid var(--rs-rule-2);
+  border-radius: 3px;
+}
+.rs-auth__shape .form-check-input:checked {
+  background-color: var(--rs-accent);
+  border-color: var(--rs-accent);
+}
+.rs-auth__shape .form-check-input:focus {
+  border-color: var(--rs-accent);
+  box-shadow: 0 0 0 3px var(--rs-accent-sof);
+}
+.rs-auth__shape .form-check-label {
+  font-size: .92rem;
+  color: var(--rs-ink-2);
+  margin: 0;
+}
+
+/* Submit. The driver marks it btn-primary; the page wants the ink button. */
+.rs-auth__shape .btn-primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 100%;
+  padding: .95rem 1.75rem;
+  font: inherit; font-weight: 500; font-size: 1rem;
+  background: var(--rs-ink);
+  color: var(--rs-paper);
+  border: 1px solid transparent;
+  border-radius: var(--rs-radius-sm);
+  transition: background-color .18s ease;
+}
+.rs-auth__shape .btn-primary:hover { background: #000; color: var(--rs-paper); }
+
+/* Driver-supplied links - "forgot password", "register as a new user". They
+   come and go with their features, so they get the alt-footer treatment here
+   instead of being hand-written into the view. */
+.rs-auth__shape .list-unstyled {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 1.5rem 0 0;
+  border-top: 1px solid var(--rs-rule);
+  font-size: .92rem;
+}
+.rs-auth__shape .list-unstyled li { padding: .2rem 0; }
+.rs-auth__shape .list-unstyled a {
+  color: var(--rs-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rs-auth__shape .list-unstyled a:hover { color: var(--rs-accent); }
+
+.rs-auth__shape .text-danger,
+.rs-auth__shape .validation-summary-errors {
+  display: block;
+  margin-top: .35rem;
+  font-size: .82rem;
+  color: var(--rs-accent-hi) !important;
+}
