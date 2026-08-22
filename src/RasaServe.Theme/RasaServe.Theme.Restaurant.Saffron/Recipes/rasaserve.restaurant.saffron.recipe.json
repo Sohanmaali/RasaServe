@@ -55,7 +55,8 @@
         "OrchardCore.Email",
         "RasaServe.Theme.Restaurant.Saffron",
         "RasaServe.Admin.Theme",
-        "RasaServe.User"
+        "RasaServe.User",
+        "Restaurant.ThemeProvisioning"
       ]
     },
     {

@@ -55,7 +55,9 @@
         "RasaServe.Theme.Marketing",
         "RasaServe.Admin.Theme",
 
-        "RasaServe.User"
+        "RasaServe.User",
+        "OrchardCore.Tenants",
+        "Restaurant.ThemeProvisioning"
       ]
     },
     {
