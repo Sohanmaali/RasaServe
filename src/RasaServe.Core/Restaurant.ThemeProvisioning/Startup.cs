@@ -7,10 +7,12 @@ using Microsoft.Extensions.DependencyInjection;
 
 using OrchardCore.Environment.Shell.Configuration;
 using OrchardCore.Modules;
+using OrchardCore.Navigation;
 using OrchardCore.Setup.Events;
 
 using Restaurant.ThemeProvisioning.Configuration;
 using Restaurant.ThemeProvisioning.Middleware;
+using Restaurant.ThemeProvisioning.Navigation;
 using Restaurant.ThemeProvisioning.Services;
 
 namespace Restaurant.ThemeProvisioning
@@ -53,6 +55,7 @@ namespace Restaurant.ThemeProvisioning
             services.AddScoped<IDemoTenantSeeder, DemoTenantSeeder>();
             services.AddScoped<ISetupEventHandler, DemoSeedingSetupEventHandler>();
             services.AddScoped<IModularTenantEvents, DemoSeedingTenantEvents>();
+            services.AddNavigationProvider<AdminMenu>();
         }
 
         /// <inheritdoc/>

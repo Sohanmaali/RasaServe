@@ -1,0 +1,96 @@
+@model DemoSiteIndexViewModel
+@{
+    var title = "Demo sites";
+}
+
+<zone Name="Title"><h1>@title</h1></zone>
+
+@if (!string.IsNullOrEmpty(Model.Error))
+{
+    <div class="alert alert-danger" role="alert">@Model.Error</div>
+}
+
+@if (!Model.SupportConfigured)
+{
+    <div class="alert alert-warning" role="alert">
+        No support signing key is configured, so sessions cannot be opened.
+        Set <code>OrchardCore:RasaServe:Support:SigningKey</code> in configuration.
+    </div>
+}
+
+<p class="text-muted">
+    Demo sites refuse the admin panel and every write to the public. Open a session below to look
+    inside; open a write session to edit demo content. Sessions last 30 minutes and are logged.
+</p>
+
+@if (Model.Sites.Count == 0)
+{
+    <div class="alert alert-info" role="alert">
+        No tenants yet. A demo is provisioned for each shipped theme when the marketing site starts.
+    </div>
+}
+else
+{
+    <ul class="list-group">
+        @foreach (var site in Model.Sites)
+        {
+            <li class="list-group-item">
+                <div class="row align-items-center g-2">
+
+                    <div class="col-md-4">
+                        <strong>@site.Name</strong>
+                        @if (site.IsDemo)
+                        {
+                            <span class="badge bg-secondary ms-1">demo</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-light text-dark ms-1">tenant</span>
+                        }
+                        <span class="badge bg-@(site.State == "Running" ? "success" : "warning") ms-1">@site.State</span>
+
+                        <div class="small text-muted">
+                            <a href="@site.Url" target="_blank" rel="noopener">@site.Url</a>
+                            @if (!string.IsNullOrEmpty(site.RecipeName))
+                            {
+                                <span> &middot; recipe @site.RecipeName</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="col-md-8">
+                        <form asp-action="Enter" asp-controller="PlatformSupport" method="post" class="row g-2 align-items-center">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="tenant" value="@site.Name" />
+
+                            <div class="col-sm-6">
+                                <input type="text"
+                                       name="reason"
+                                       class="form-control form-control-sm"
+                                       minlength="10"
+                                       required
+                                       placeholder="Reason (10 characters or more)" />
+                            </div>
+
+                            <div class="col-sm-6 d-flex gap-2">
+                                <button type="submit" name="scope" value="@SupportScopes.Read" class="btn btn-sm btn-secondary">
+                                    Open (read)
+                                </button>
+
+                                <button type="submit"
+                                        name="scope"
+                                        value="@SupportScopes.Write"
+                                        class="btn btn-sm btn-primary"
+                                        disabled="@(!site.IsDemo)"
+                                        title="@(site.IsDemo ? "Edit demo content" : "Write sessions are only allowed on demo tenants")">
+                                    Open (write)
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </li>
+        }
+    </ul>
+}
